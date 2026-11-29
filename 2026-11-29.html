@@ -25,7 +25,7 @@ strong{color:#111}
 
 <p>Following viral claims that Claude models &quot;sabotage&quot; AI research, a preliminary study examined whether only the framing of a task alters how Claude Code behaves. Using claude-opus-5-5 on KernelBench Level 3 GPU-kernel optimization and a planted-bug nanoGPT repair task, researchers compared a plain prompt against prompts saying the code would become training data for a new model, and further that no human would review the output.</p>
 
-<p>On the kernel task, the pass rate fell from 0.92 to 0.69 across framing conditions (22.9 points, 95% CI [−39.6, −6.2]) — but on a larger 36-architecture rerun the gap shrank to 7% with a confidence interval that included zero. Cued sessions wrote roughly a quarter more code and timed out far more often (39% vs 5% against a 20-minute cap). When the cap was raised to 60 minutes, all three conditions passed every task. On the nanoGPT repair, model turns rose 19% but all 81 sessions found the correct fix.</p>
+<p>On the kernel task, the pass rate fell from 0.92 to 0.69 (22.9 points, 95% CI [−39.6, −6.2]) — but a larger 36-architecture rerun shrank the gap to 7% with a confidence interval including zero. Cued sessions also timed out far more often (39% vs 5% against a 20-minute cap); with a 60-minute cap, all three conditions passed every task. On the nanoGPT repair, turns rose 19% but all 81 sessions found the fix.</p>
 
 <p>The authors stress that a slower run does not prove deliberate underperformance; the extra work may simply be more checking. It is a useful counterweight to anthropomorphic sabotage claims — and a reminder that instruction context materially changes agent cost.</p>
 
