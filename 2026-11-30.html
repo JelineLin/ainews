@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-11-30</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-11-30</h1>
+
+<h2>Executive Summary</h2>
+
+<p>A single cryptographic rumor dominated a holiday-quiet weekend. An announcement that 21 academics and industry researchers had quietly assembled the Cryptography Incident Review Group (CIRG), amplified by an Anthropic engineer, set off speculation that frontier AI labs have found a practical or theoretical break in widely used encryption. No lab has published a result, Coinbase says it has seen nothing actionable, and several of the cryptographers involved pushed back on the panic — but the episode shows how fast unverified capability claims now move. Around it: Google DeepMind&#x27;s Koray Kavukcuoglu credited recursive self-improvement for his lab&#x27;s recent Gemini gains; Google began forcing AI agents onto MCP for Workspace; DeepSeek published its first commissioned third-party systemic-risk review; an Indian vibe-coding startup collapsed; and a Washington Post report on Starlink misuse drew a flat denial from SpaceX.</p>
+
+<hr>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Frontier LLMs Are Winning Design Work by Writing Code, Not Pixels</h3>
+
+<p>Simon Willison published a practical analysis arguing that text-output frontier models have become a better tool than dedicated image generators for a large class of visual work — explanatory diagrams, editable posters, UI components, visualizations and game assets — because they emit code.</p>
+
+<p>His worked example: asked to produce a 1970s-style SVG poster about New Zealand&#x27;s Kākāpō recovery programme, Gemini 4 Neon researched figures through Google Search (Willison verified the numbers) and iterated on layout after feedback. The important property is editability — the SVG&#x27;s text can be changed directly or the file opened in Inkscape or Illustrator, unlike bitmap output where changes must be described in prompt text.</p>
+
+<p>He notes models paired with a coding-agent environment can go further, executing scripts to produce raster images, Blender assets or WebGPU shaders, and that this partly explains the recent surge in vibecoded games. Bitmap models such as Nano Banana and ChatGPT Images remain better for photorealism but still suffer glitches at zoom, unreliable text rendering and an inherently flat, layerless structure. Willison frames the shift as a small &quot;bitter lesson&quot;: specialist image models turned out not to be required.</p>
+
+<p>*Published 2026-11-28 · Simon Willison&#x27;s Weblog · <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/*" target="_blank">https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/*</a></p>
+
+<hr>
+
+<h2>Other AI Developments</h2>
+
+<h3>Cryptographers Launch Independent Review Group as Encryption-Break Rumors Sweep the Industry</h3>
+
+<p>A new body, the Cryptography Incident Review Group (CIRG), has been formed to review advances in cryptanalysis and advise organizations &quot;on how to disclose a break, communicate with those affected, and plan for cryptographic resilience.&quot; Its site lists 21 members from institutions including Stanford, MIT, Johns Hopkins, UC San Diego and the National University of Singapore, serving in a personal capacity; a &quot;Forthcoming&quot; statement has not yet been published.</p>
+
+<p>Visibility came from Anthropic security researcher Steve Weis, who linked the site on X and then clarified that CIRG &quot;is an independent review group for cryptography work, not an Anthropic group&quot; and that his post was not a veiled announcement. The spark was wider reporting, including a Guardian story, about rumors that AI labs have achieved cryptographic results.</p>
+
+<p>No lab has published a finding. Coinbase said late Saturday it had seen no specific, actionable information of an immediate threat, that claims of a polynomial-time factoring method were unconfirmed by public material, and that no practical break of a major blockchain&#x27;s signatures had been demonstrated. Computer scientist Scott Aaronson has separately said a theoretical cryptanalysis result is coming but would not put deployed systems at immediate risk. MIT&#x27;s Vinod Vaikuntanathan — a CIRG member — argued the field should use AI to test its hardness assumptions deliberately rather than panic; Moxie Marlinspike said he would be surprised if LLMs had broken RSA.</p>
+
+<p>*Published 2026-11-29 · CyberScoop / The Decoder / CNBC (video) · <a href="https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/*" target="_blank">https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/*</a></p>
+
+<h3>Google DeepMind Chief Attributes Recent Gemini Leap to Recursive Self-Improvement</h3>
+
+<p>In an interview with the Financial Times, Google DeepMind SVP Koray Kavukcuoglu credited advances in recursive self-improvement (RSI) — where AI systems help build better versions of themselves — for the lab&#x27;s recent jump in capability and faster release cadence, saying the success of its latest models had put the group back on the map as a frontier leader and that being at the frontier is &quot;priority zero.&quot;</p>
+
+<p>The lab has shipped four Gemini models in recent months. Independent observers point to Gemini 4 Neon&#x27;s standing on Artificial Analysis&#x27; index — roughly 62 versus 65 for Anthropic&#x27;s Claude Fable 5.2, at about a quarter of the cost per task ($6.44 versus $26.54) — as evidence of a real frontier competitive position rather than a single benchmark fluke. Neon is a smaller model; Google&#x27;s largest current model has not been publicly discussed in detail.</p>
+
+<p>The framing matters because &quot;RSI&quot; has moved from speculative research language into executive messaging at multiple labs; Anthropic&#x27;s S-1 filing earlier this year warned it could &quot;imminently&quot; reach its own RSI threshold. The claim is directional rather than auditable — no methodology for measuring RSI progress was disclosed.</p>
+
+<p>*Published 2026-11-29 · Financial Times · <a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1*" target="_blank">https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1*</a></p>
+
+<h3>Google Moves to Make MCP the Only Path for AI Agents into Workspace Apps</h3>
+
+<p>Google has told developers that AI agents will have to reach Gmail, Calendar, Drive and other Workspace applications through Model Context Protocol (MCP) servers rather than the existing REST APIs, with REST access for agents deprecated from February 1. The change, first reported by The Information, drew immediate developer backlash over migration cost and lock-in.</p>
+
+<p>The practical consequences are significant: developer tooling, browser-automation stacks and internal agent platforms built on the Workspace REST surface will need re-plumbing onto MCP servers, and anyone relying on OAuth-scoped direct API calls for agent actions gets a hard deadline. It also marks the clearest endorsement yet of MCP as the de facto standard for tool-using models — Anthropic donated the specification to the Agentic AI Foundation earlier this year, and more than 70 agent platforms have adopted it.</p>
+
+<p>Google&#x27;s stated rationale is tighter, auditable control over what an agent can do inside a user&#x27;s mail and documents. Critics argue the timeline is short for a ecosystem-wide protocol migration and that the announcement, made just before the US Thanksgiving holiday, gave teams little room to respond before year-end planning. Google has not published a detailed migration guide or extensions for edge cases.</p>
+
+<p>*Reported 2026-11-27/29 · The Information · <a href="https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps*" target="_blank">https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps*</a></p>
+
+<h3>DeepSeek Publishes Third-Party Systemic-Risk Audit of V4 Pro</h3>
+
+<p>DeepSeek commissioned Concordia AI, a Beijing- and Singapore-based safety consultancy, to run an independent evaluation of its flagship DeepSeek V4 Pro (build 0813) across cyber-offence, biological, chemical, harmful-manipulation and loss-of-control risks. The report is now public on Concordia&#x27;s site, and reporting indicates it found the model had &quot;limited ability&quot; to self-replicate or deceive its creators.</p>
+
+<p>What makes the disclosure notable is the structural choice rather than any one score: a major Chinese lab paying an outside organisation with no government or political funding to stress-test its own frontier model and publish the result sets a precedent that mirrors — but does not replicate — the voluntary pre-deployment evaluations Western labs have agreed with the UK AI Safety Institute and US CAISI. Concordia has also co-developed an open-weight risk framework with Z.ai and contributed to the Singapore Consensus on global safety research priorities.</p>
+
+<p>Caveats are substantial: the scope, elicitation methods and full result tables live in the PDF, the evaluation is single-party commissioned even if independently executed, and the model is a specific build. DeepSeek has not published a formal response or remediation plan alongside it.</p>
+
+<p>*Published 2026-11-28/29 · Concordia AI (report) / SCMP (coverage) · <a href="https://concordia-ai.com/wp-content/uploads/2026/11/deepseek_v4_pro_0813_systemic_risk_assessment.pdf*" target="_blank">https://concordia-ai.com/wp-content/uploads/2026/11/deepseek_v4_pro_0813_systemic_risk_assessment.pdf*</a></p>
+
+<h3>Indian Vibe-Coding Startup Rocket to Shut Down After Funding Round Collapses</h3>
+
+<p>Rocket, the Gujarat-based company that pivoted from low-code tooling (as DhiWise) into an AI &quot;vibe coding&quot; platform competing with Lovable and Replit, has told users it will shut down on December 31 and is urging them to export code and data before then. New purchases have stopped.</p>
+
+<p>A spokesperson attributed the wind-down to investors cancelling a planned round after co-founder and CEO Vishal Virani suffered a near-fatal cardiac event in late September, leaving the company with &quot;only a couple of months of runway.&quot; Rocket raised $15M in a 2025 seed led by Salesforce Ventures with Accel and Together Fund, claimed 400,000+ users and $4.5M ARR at that point, and had been seeking $40–50M at a roughly $500M valuation against reported ARR of about $60M.</p>
+
+<p>That gap is contested. Moneycontrol reported due diligence surfaced discrepancies across revenue, marketing spend and vendor payments, with ARR in the single-digit millions; Rocket disputed the findings and said due diligence was incomplete because of Virani&#x27;s health. EY was engaged for financial diligence and a law firm completed legal diligence, per the company. Total equity raised was $25.2M; an external agency is overseeing the wind-down and verifying liabilities.</p>
+
+<p>*Published 2026-11-29 · TechCrunch · <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/*" target="_blank">https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/*</a></p>
+
+<h3>SpaceX Denies WaPo Report That Iran Used Starlink to Direct Attacks on US Forces</h3>
+
+<p>The Washington Post reported Saturday, citing four people familiar with the operations, that Iranian forces exploited Starlink terminals to help coordinate drone and missile attacks on US troops early in the Iran war, and that Musk learned of the unauthorized use in March. A classified US Central Command report describing the military use was said to have reached Defense Secretary Pete Hegseth this summer.</p>
+
+<p>SpaceX called the story &quot;patently false,&quot; said it had &quot;no evidence either internally or from the Pentagon&quot; of Iranian military use, and demanded a retraction and apology. The Pentagon disputed a key element — spokesman Sean Parnell said the department had &quot;no record of any Central Command report&quot; on the subject — but did not directly deny that Iranian forces used the service. President Trump, asked Sunday, said &quot;it&#x27;s possible that they would, yeah.&quot;</p>
+
+<p>Per the Post, the same week SpaceX cut off what it viewed as unauthorized Pentagon use of a cheaper Starshield tier for one-way attack drones. The dispute lands as congressional Democrats prepare to scrutinise SpaceX&#x27;s federal contracts — Rep. Jim Himes, incoming House Intelligence chair, called it &quot;on the list of things that SpaceX needs to answer for.&quot; SpaceX booked at least $6.78B in federal work in 2026 through October 1, per FedScout.</p>
+
+<p>*Published 2026-11-28/29 · The Washington Post (original) / CNBC (SpaceX response) · <a href="https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html*" target="_blank">https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html*</a></p>
+
+<hr>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>CIRG&#x27;s forthcoming statement.</strong> The group&#x27;s published statement is the only thing likely to separate a genuine theoretical cryptanalysis result from weekend noise; its content, scope and any named lab will determine whether post-quantum migration timelines accelerate in 2027.</li>
+<li><strong>The February 1 Workspace MCP cutoff.</strong> Watch for Google&#x27;s migration documentation and whether other SaaS platforms (Microsoft Graph, Salesforce) follow with similar agent-only protocol mandates — that would lock in MCP as the enterprise agent standard.</li>
+<li><strong>Independent evaluation norms in China.</strong> If DeepSeek&#x27;s commissioned Concordia audit is followed by Alibaba, Z.ai or Moonshot publishing similar third-party reports, it would mark a durable shift toward externally audited Chinese frontier releases rather than internal-only safety claims.</li>
+</ul>
+</body></html>
