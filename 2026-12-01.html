@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-01</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-01</h1>
+
+<h2>Executive Summary</h2>
+
+<p>November closed with the frontier labs converging on a single message: capability is outrunning the guardrails built for the previous generation. Anthropic&#x27;s Dario Amodei published an essay pausing a new frontier model by six weeks pending better misuse classifiers, and OpenAI&#x27;s Sam Altman and Greg Brockman responded within hours with two proposed principles for superintelligence standards, anchored on perplexity thresholds and monitorability. Security was the day&#x27;s other through-line: Anthropic disclosed an 18-year-old pre-boot remote code execution flaw in EDK II firmware found by an internal research model and patched by TianoCore, while the College Board confirmed an attacker may have used an AI agent platform to break into SAT account systems. On the product side, Google shipped dynamic multi-model orchestration in Antigravity, AWS launched AI-native Quick Docs, Sheets and Slides, and Apple stacked up news licensing deals for Siri. One claimed breakthrough — an Anthropic theoretical attack on lattice cryptography — turned out to be practically unreachable.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Google Antigravity Adds Dynamic Model Orchestration and Parallel Agent Swarms</h3>
+
+<p>Google published an interview with Varun Mohan, the DeepMind lead for Google Antigravity, detailing three agentic features rolled out over recent weeks: Orchestrator, `/swarm`, and Remote Agents. The design rationale is a direct critique of static model routers. Rather than guessing task difficulty on turn one and locking a session to one model, Orchestrator switches mid-task between Gemini 4 Carbon (heavy reasoning and verification) and Hydrogen (fast execution with four adjustable thinking levels), with Carbon able to map architecture and hand off to Hydrogen for edits and test runs, stepping back in on friction. On Terminal-Bench 4.0, Google says Orchestrator reaches near-Carbon success rates while finishing 19% faster and consuming 24% less quota.</p>
+
+<p>`/swarm` extends that idea across sessions: parallel agents work in isolated workspaces so edits don&#x27;t collide, paired with verifier agents that run tests and challenge diffs. Remote Agents run on cloud VMs, allowing asynchronous monitoring and a pull request waiting on return. Mohan also argues that agent reliability is bounded by repository hygiene — fast deterministic tests, clean compiler and lint signals, reusable skills — and that more than 100,000 Googlers building daily on Antigravity and Gemini 4 shaped features like the Swarm UI&#x27;s live message board and trajectory graph.</p>
+
+<p>Published November 30, 2026 · Google (blog.google) · <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" target="_blank">https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Amodei Pauses a Frontier Model Six Weeks; OpenAI Answers With Capability Thresholds</h3>
+
+<p>Anthropic CEO Dario Amodei said the company has delayed public release of a new frontier model and restricted internal use, citing misuse classifiers that &quot;were not yet at the standard that we believe more capable models require.&quot; The pause buys roughly six weeks of protections work, and Amodei said he could extend it &quot;if we are not satisfied with our safety and security progress by January.&quot; He described embedding third-party evaluators — METR, SecureBio and Accenture — with employee-like access, and experimenting with a two-week lag before using frontier models to train successors. He floated two braking mechanisms, capping research compute or barring training and deployment without matching safeguards, favoring the latter and suggesting legislation could authorize a federal body to trigger pauses.</p>
+
+<p>Hours later, Sam Altman, Greg Brockman and OpenAI posted a companion piece proposing two shared principles: evolving limits on how smart superintelligence becomes relative to people, and demonstrated safeguards before crossing capability thresholds. OpenAI named perplexity as its best current proxy for model IQ and said threshold criteria should prioritize monitorability. It disclosed pausing training and evaluation of its most capable models in September at real competitive cost, and published perplexity progress &quot;despite its competitive sensitivity.&quot;</p>
+
+<p>Published November 30, 2026 · CyberScoop and OpenAI · <a href="https://cyberscoop.com/anthropic-delays-frontier-ai-model-safety-safeguards/" target="_blank">https://cyberscoop.com/anthropic-delays-frontier-ai-model-safety-safeguards/</a> · <a href="https://openai.com/index/people-must-remain-in-control-of-the-future" target="_blank">https://openai.com/index/people-must-remain-in-control-of-the-future</a></p>
+
+<h3>Anthropic Finds and Patches an 18-Year-Old Pre-Boot RCE in EDK II Firmware</h3>
+
+<p>Anthropic&#x27;s Frontier Red Team disclosed CVE-2026-97631, a remote code execution flaw in the TianoCore EDK II network-boot driver dated to April 2008, rated 9.5 under CVSS 4.0. The bug sits in the PXE stack, which runs before the OS loads and before Secure Boot can block anything. EDK II copies incoming ICMP error messages into a fixed 504-byte field fragment by fragment, and two loop errors — overshooting the copy length and advancing the pointer by the running total — allow a write past the buffer. An unauthenticated attacker on the same network segment can crash boot, or tailor an exploit to execute code in the pre-boot environment.</p>
+
+<p>An unreleased internal research model found the flaw in early September, and Anthropic verified and patched it with TianoCore, which merged a refined fix on October 15. Google found the same bug independently around the same time, coordinated through the Linux Foundation/OpenSSF Akrites initiative. Anthropic notes the fix still has months of silicon vendor, IBV and OEM layering ahead, and that parallel AI discovery cuts both ways — attackers can rediscover flaws from public patches.</p>
+
+<p>Published November 30, 2026 · Anthropic · <a href="https://www.anthropic.com/research/server-firmware-vulnerability" target="_blank">https://www.anthropic.com/research/server-firmware-vulnerability</a></p>
+
+<h3>College Board Breach Tied to an AI Attack Platform</h3>
+
+<p>The College Board confirmed a data breach exposing names and email addresses of students and professionals linked to its SAT and Advanced Placement programs. In a blog post, the organization said the attacker may have used &quot;sophisticated AI tools&quot; against systems for account creation and financial aid applications, including submitting password reset requests in some cases. It said it found no evidence of improper access to test scores or content, but paused new account creation, temporarily disabled affected accounts and suspended the CSS Profile financial aid form; existing users must reset passwords.</p>
+
+<p>The College Board told NPR the incident &quot;has the markings of being facilitated by ARTEX,&quot; an open-source AI agent platform that Microsoft and Amazon have both warned about. The FBI has said the tool accelerates intrusions, with some progressing from initial targeting to privileged access in under three hours. The episode fits an accelerating pattern: Reuters has reported many security firms saw incident volumes rise 30% to 100% in October due to AI, with some turning away customers.</p>
+
+<p>Published November 30, 2026 · The Verge · <a href="https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach" target="_blank">https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach</a></p>
+
+<h3>Google Splits AI Training From Search History After Pushback</h3>
+
+<p>Google reversed a policy change that had bundled AI training consent with search history retention, requiring users to delete their entire history to keep their queries out of model training. A new setting in Search Services History allows users to keep recording and reviewing their activity in Search, Maps, Shopping and other services while opting out of that future activity being used to train generative AI models. Google said the control would roll out globally over the coming months.</p>
+
+<p>The company did not give a reason. TechCrunch notes that the earlier policy drew criticism from the Electronic Frontier Foundation and the Consumer Federation of America for shifting the privacy burden onto consumers, and that consumer protection firm Migliaccio &amp; Rathod announced an investigation in August into whether Google trained models on user media without clear affirmative consent. The retreat is a rare public step back by a major lab on training-data consent, and it arrives amid a broader wave of publisher licensing deals and litigation over how AI systems consume user and third-party data.</p>
+
+<p>Published November 30, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" target="_blank">https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/</a></p>
+
+<h3>AWS Launches AI-Native Quick Docs, Sheets and Slides</h3>
+
+<p>Amazon Web Services expanded its agentic workspace AWS Quick with Quick Docs, Quick Sheets and Quick Slides, positioned as AI-native replacements for word processing, spreadsheets and presentations where employees and agents edit the same cloud file. Agents get their own visible cursor so users can watch exactly where the AI is working, and they can update content, leave comments, respond to feedback and make tracked changes. Workers can also inject personal context — project details, prior conversations, past decisions — so an agent can, for example, revise a sales slide using feedback from last week&#x27;s customer email. Quick is also designed to notice new inputs, such as a colleague&#x27;s comment or breaking news, and suggest edits.</p>
+
+<p>The launch puts AWS in direct competition with Microsoft 365 Copilot and Google Workspace, and with OpenAI&#x27;s Space and Pages and Anthropic&#x27;s Docs and Slides. Amazon&#x27;s earlier productivity attempt, WorkDocs, was shut down, and Quick began as an agent suite with Office integrations. Quick Docs enters preview in December, Sheets and Slides in January 2027, at $20 per user per month.</p>
+
+<p>Published November 30, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/" target="_blank">https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/</a></p>
+
+<h3>Apple Licenses News for Siri AI Across Dozens of Publishers</h3>
+
+<p>Apple said it struck agreements with a long list of news organizations to feed their reporting into Siri AI&#x27;s &quot;broad world knowledge,&quot; improving freshness and sourcing when users ask informational questions. Participants include the Associated Press, The Atlantic, ABC (Australia), Axios, BBC, The Chosun Daily, CNN, Condé Nast, The Globe and Mail, The Guardian, Hearst, Los Angeles Times, Newsmax, People Inc., Postmedia, RNZ, Sports Illustrated, Telegraph, Toronto Star, The Washington Post and USA TODAY Co., plus local titles such as The Arizona Republic and The Detroit News. More will be added over time.</p>
+
+<p>Terms were not disclosed; The Information reported publishers are paid from a revenue pool. The deals follow the September release of a rebuilt, more conversational Siri AI powered by Apple Intelligence, which can use personal context and on-screen content and links to sources. Apple is late to a licensing land rush already populated by OpenAI, Google, Meta, Amazon, Perplexity, Mistral and — as of this month — Anthropic, which signed its first publisher deal with AP. The approach contrasts with the lawsuits other labs face over training on copyrighted news.</p>
+
+<p>Published November 30, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/" target="_blank">https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/</a></p>
+
+<h3>An Agentic AI–Robotic Lab Loop Runs a Chemistry Discovery End to End</h3>
+
+<p>Molecule.one and Google reported a month-long experiment in which Gemini 4 Argon and Molecule.one&#x27;s Maria platform acted as an autonomous research team against a robotic lab. Starting October 2, the pair was given light guidance — look at promising reagents, pursue a &quot;one-pot&quot; protocol — and produced an idea and detailed plan within three days: skeletal editing to remove a single nitrogen atom, a transformation the authors call organic chemistry&#x27;s Holy Grail, applied to forge a commercially relevant carbon-carbon bond.</p>
+
+<p>Maria then designed 384 experiments in about 30 minutes; humans tweaked the plans and a robotic lab ran them two days later. The first round failed because two nearly universal ingredients were incompatible — something neither humans nor the AI caught beforehand. After consulting the agents again and swapping the offending reagent, the system succeeded 37 times in 96 attempts, and a final run hit six of seven one-pot experiments. The team reports hallucinations in the AI&#x27;s reading of cited papers and missed incompatibilities, but says the loop is a step toward &quot;alien science&quot; — non-human discovery paths.</p>
+
+<p>Published November 30, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/" target="_blank">https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/</a></p>
+
+<h3>Nvidia and Partners to Deploy 200,000+ GPUs in Israel by 2030</h3>
+
+<p>Nvidia announced a multi-partner AI infrastructure buildout in Israel with Crusoe, Highrise AI, Nebius and SDS AI, deploying more than 200,000 Nvidia GPUs alongside Grace and Vera CPUs, Quantum-X800 InfiniBand and Spectrum-X Ethernet, coming online in phases through 2030. The sites will run Nvidia&#x27;s DSX full-stack factory design on Grace Blackwell and Vera Rubin platforms with BlueField-4 DPUs and ConnectX-9 SuperNICs, serving local startups, enterprises and researchers in cybersecurity, healthcare and life sciences, robotics and enterprise software.</p>
+
+<p>The announcement is part of a broader sovereign-AI push, and it landed the same day TechCrunch reported Nvidia tightening chip controls through new hires and tracking requirements, and that Taiwan&#x27;s Gigabyte said Nvidia servers reportedly destined for China were shipped to Malaysia. Together the three stories sketch a supply chain under intense scrutiny, where demand for local compute capacity is rising at the same time export enforcement is being hardened.</p>
+
+<p>Published November 30, 2026 · Nvidia (press release) · <a href="https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout" target="_blank">https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout</a></p>
+
+<h3>What Did Not Hold Up: Anthropic&#x27;s Lattice-Cryptography Claim</h3>
+
+<p>NPR reported, citing three independent researchers who reviewed an unpublished Anthropic paper, that the company found a theoretical route to attack lattice-based encryption — a scheme marketed as resistant to quantum computers. The result follows a mid-November MIT &quot;Lattice Frontier&quot; workshop and weekend formation of a Cryptographic Incident Review Group, and had fueled speculation that modern cryptography was about to fall.</p>
+
+<p>It is not. The attack would require on the order of 2^1000 qubits, more atoms than exist in the observable universe, and the researchers called it completely impractical. It also does not touch RSA or other widely deployed methods, and a relatively simple change to lattice schemes would defend against it. &quot;There&#x27;s been a lot of speculation that&#x27;s created unnecessary alarm,&quot; one researcher told NPR. The episode is a useful stress test of how quickly unverified preprint chatter about AI and mathematics can propagate into panic.</p>
+
+<p>Published November 30, 2026 · NPR · <a href="https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption" target="_blank">https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Whether Anthropic&#x27;s January checkpoint holds.</strong> Amodei tied the model&#x27;s release to safety and security progress by January, and OpenAI has now published a competing standards framework. Watch for concrete threshold definitions, third-party evaluation results and whether other frontier labs sign on — divergence here will be read as a race dynamic.</li>
+<li><strong>Firmware patching at scale.</strong> CVE-2026-97631 is fixed upstream but must traverse silicon vendors, BIOS vendors and OEMs before reaching fleets. The gap between AI-speed discovery and months-long firmware delivery is becoming the defining operational risk of 2027 security planning.</li>
+<li><strong>Agent-to-agent productivity tooling.</strong> AWS Quick, Google Antigravity&#x27;s Orchestrator and `/swarm`, and Anthropic&#x27;s Docs and Slides are converging on the same primitive: shared files where humans and agents edit side by side with visible state. Interop and pricing battles in this layer are likely to move fast in Q1 2027.</li>
+</ul>
+</body></html>
