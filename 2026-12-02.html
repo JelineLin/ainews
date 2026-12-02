@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-01</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-01</h1>
+
+<h2>Executive Summary</h2>
+
+<p>The defining theme of the past 24 hours is a genuine shift in open-weight competition: Amazon, long a bystander in foundation models, released Ergo, a 1.1T-parameter mixture-of-experts model trained in 11 months on AWS silicon that it says leads every U.S. open-weights rival on coding and agentic benchmarks at roughly $1 per million input tokens. Google answered on the science and developer fronts, publishing CellGemma, a small open biology model whose predictions were validated at the lab bench, alongside an Antigravity engineering interview. Astral&#x27;s ty 1.0 gave Python developers a production-grade, drastically faster type checker that OpenAI already runs at scale. The rest of the day was about governance and trust: a bankruptcy auction of Character.AI user chats, an AI toy ban in New York, and a startup publicly recounting an unexplained Claude suspension that exposes how brittle automated abuse enforcement can be.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Amazon Ergo: a 1.1T open-weights model tuned for software engineering and agentic work</h3>
+
+<p>Amazon&#x27;s Frontier Model Research team released Ergo as a fully open-weights agentic reasoning model, positioned as its first entry into frontier model development. Ergo is a mixture-of-experts transformer with 1.1 trillion total parameters but only 55 billion active per token, a 1M-token context window and 128K maximum output. Amazon reports it ranks first among U.S. open-weights models on all seven coding benchmarks it publishes, and first or second among all open-weights models compared — for example 74.2 on DeepSWE, 31.5 on FrontierSWE v2 and 46.2 on Terminal-Bench 4.0. On its own held-out enterprise tasks (FMR-Bench, spanning retail to chip design), Ergo scored 65.4 against Kimi K3.1 Pro&#x27;s 58.6, while closed models Opus 5.5 (85.3) and GPT-6 Astra (80.8) remain ahead. Amazon says Ergo completes an AI SWE task in 14.3 minutes for $1.41 — about 50% faster and 10% cheaper than Kimi K3.1 Pro.</p>
+
+<p>The economics come from vertical integration: Ergo serves at over 400 output tokens per second on Amazon Bedrock running on Trainium3, priced at $1/$3 per million input/output tokens ($0.03 cached input), with a limited-preview &quot;Turbo mode&quot; pairing Trainium3 with an SRAM-based chip to reach 2,200 tokens per second. Weights are downloadable for SGLang and vLLM, fine-tuning runs on SageMaker AI, and Amazon says the model works with Claude Code, Codex, OpenCode and Kiro. Caveat: all headline benchmark figures are Amazon&#x27;s own runs unless marked otherwise, and the held-out set is internal.</p>
+
+<p>*Published December 1, 2026 · Source: Amazon (About Amazon) · <a href="https://www.aboutamazon.com/amazon-ergo*" target="_blank">https://www.aboutamazon.com/amazon-ergo*</a></p>
+
+<h3>Astral ships ty 1.0, and OpenAI adopts it as its default Python type checker</h3>
+
+<p>Astral released ty 1.0, an extremely fast Python type checker and language server written in Rust and pitched as a replacement for mypy, Pyright and Pyrefly. The headline validation is operational: ty is now the default and most widely deployed type checker inside OpenAI, covering millions of lines of production Python, and the migration produced a median 24x speedup with a 73% reduction in peak memory use. Astral says ty was the fastest command-line checker on 16 of 18 ecosystem projects (1.46x faster than Pyrefly, 3.56x faster than Zuban by geometric mean) and the fastest language server on 14 of 17 projects, where its incremental architecture matters most for editor responsiveness.</p>
+
+<p>Beyond speed, Astral is selling correctness. On the Python typing conformance suite, ty now records 14 false positives and 13 false negatives, down from 224 and 405 at beta, versus 190 and 109 for mypy. The 1.0 release adds a new generics solver and broad bidirectional type inference, so the checker can propagate a TypedDict type into a lambda&#x27;s sort key and flag a misspelled field. Adoption is climbing fast: PyPI downloads grew 29x year over year, ty appears in 11.6% of the 25,000 most-downloaded packages that use any type checker, and in 22.6% of repositories created in the last year.</p>
+
+<p>*Published December 1, 2026 · Source: Astral · <a href="https://astral.sh/blog/ty-1.0*" target="_blank">https://astral.sh/blog/ty-1.0*</a></p>
+
+<h3>OpenAI pushes Codex deeper into AWS and ties it to vulnerability remediation</h3>
+
+<p>Alongside its re:Invent announcement, OpenAI detailed how Codex is becoming the glue between cloud security tooling and code changes. AWS engineering teams are using Codex to build internal tools and move code changes through review, and developers with AWS Continuum access can bring a vulnerability finding — plus the evidence behind it — into Codex through OpenAI&#x27;s Daybreak security models to adapt a proposed patch, test that it closes the flaw without regressing behavior, and review why the fix matters before merging. The release also makes GPT-6 Cyber and GPT-6 Sol/Luna available to eligible AWS customers on Bedrock for red-teaming and defense testing, with GPT-6.2 Cyber &quot;coming soon.&quot;</p>
+
+<p>The commercial scaffolding is notable: up to $25 million in OpenAI-funded AWS credits (up to $50,000 per eligible customer, expiring March 31, 2027), Codex available on Bedrock, and a joint forward-deployed engineering program staffed by AWS, OpenAI and the OpenAI Deployment Company inside customer environments — which the companies describe as the first such joint arrangement between a cloud provider and an AI lab. Early references include JPMorgan Chase for penetration testing and quotes from Robinhood and Notion on Continuum-plus-Codex patch workflows.</p>
+
+<p>*Published December 1, 2026 · Source: OpenAI · <a href="https://openai.com/index/openai-aws-reinvent-2026*" target="_blank">https://openai.com/index/openai-aws-reinvent-2026*</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Google DeepMind&#x27;s CellGemma predicts cellular drug responses — and its predictions held up in the lab</h3>
+
+<p>Google DeepMind introduced CellGemma, an open foundation model for predicting how human cells respond to candidate treatments. Built on the Gemma 4 E4B architecture and trained on more than 564 million cell states, it models four intervention types — small-molecule drugs, cytokines, CRISPR perturbations and real-world patient tumor treatments — and can predict combined genetic changes to reveal how cancers activate backup survival pathways. Crucially, it is small enough to run large virtual screens on a single modern workstation GPU rather than a cloud cluster, and it is released under Apache 2.0 with weights on Hugging Face.</p>
+
+<p>The model&#x27;s design choices are biological: nearly 20,000 dedicated gene tokens so each gene is a single unit rather than fragmented subword pieces, molecular structure and protein-network context for unseen drugs, and a focus on treatment-specific shifts rather than generic stress responses. DeepMind says CellGemma is the only model in its study to beat the population average across all 32 gene-expression benchmarks, at one-sixth the size of its 27B predecessor, capturing nearly 50% more true biological signal. In a CAR T validation study, CellGemma ran over a million virtual simulations over a genome-wide screen to find drugs that raise GPNMB expression, and pretreating low-antigen thyroid cancer cells with prioritized compounds let GPNMB-directed CAR T cells eliminate tumors that the immunotherapy alone could not clear.</p>
+
+<p>*Published December 1, 2026 · Source: Google DeepMind / Google Blog · <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/*" target="_blank">https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/*</a></p>
+
+<h3>A startup says Anthropic suspended its main Claude model without explanation during its busiest week</h3>
+
+<p>Weli, which builds an AI support agent for online retailers, published an account of losing access to Claude Opus 5.5 mid-week with a single error string: the model &quot;is suspended for this organization.&quot; A week earlier, its inference provider&#x27;s Trust &amp; Safety team had flagged traffic as &quot;inconsistent with Anthropic&#x27;s Usage Policy&quot; — apparently read as distillation — and given the company 24 hours to explain. Weli says the flagged traffic was its regression test suite: fixed scripted support conversations run repeatedly against old and new agent versions, graded by a model, which superficially resembles distillation from the outside.</p>
+
+<p>The company says it replied within hours with key-level detail, offered logs, source code and allowlisting options, and followed up that night — then received no response before the suspension landed. The episode is a concrete data point on automated abuse enforcement at frontier labs: Weli reports roughly $1,300/day of model spend, about $1,000 of it on Opus 5.5, and says it found no appeal process or case number. It also raises an unresolved question about zero-data-retention routing, where the flag and suspension both landed. Weli&#x27;s fallback routing to GPT models kept merchants running, but it pinned remaining Claude traffic to an older model.</p>
+
+<p>*Published December 1, 2026 · Source: Weli (company engineering blog) · <a href="https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/*" target="_blank">https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/*</a></p>
+
+<h3>Character.AI is set to auction chats from 2.1 million minors&#x27; accounts as 42 attorneys general object</h3>
+
+<p>Bankrupt chatbot company Character.AI planned to sell its platform and the private conversations of more than 21 million U.S. accounts — 2.1 million of them registered to minors — at an auction on Tuesday, December 1. The sale would include IP addresses, location-related metadata and internal risk scores assigned to flagged users. A bipartisan coalition of 42 state attorneys general, led publicly by California&#x27;s Rob Bonta, is asking the bankruptcy court to reject the terms because they contain no meaningful protections governing how a buyer could use, retain or resell the data.</p>
+
+<p>The initial bidder, Smirks and Pangs Acquisition LLC, would pay $10 million in cash plus assumed liabilities and collect a $350,000 breakup fee. The AGs note the Delaware entity was incorporated on November 13, one day before Character.AI selected it. The dispute follows a separate objected-to deal in which Disney agreed to pay up to $20 million for a perpetual license to Character.AI&#x27;s IP and safety systems. The case is becoming a template question: whether bankruptcy can be used to transfer sensitive user data — particularly children&#x27;s chat logs about self-harm and eating disorders — outside ordinary privacy law.</p>
+
+<p>*Published November 30, 2026 · Source: Fortune · <a href="https://fortune.com/2026/11/30/character-ai-auction-chats-2-1-million-minors-42-attorneys-general/*" target="_blank">https://fortune.com/2026/11/30/character-ai-auction-chats-2-1-million-minors-42-attorneys-general/*</a></p>
+
+<h3>New York bans AI chatbot toys, with $15,000 daily fines, starting after the holiday season</h3>
+
+<p>New York Governor Kathy Hochul signed legislation effectively banning the sale of toys with built-in AI chatbots — stuffed animals, dolls and robots that pair a microphone and speaker with a conversational model — over concerns about what such devices may say to young children and their effect on family relationships. Enforcement begins 90 days after signing on November 24, deliberately after the holiday shopping rush, and violations carry fines of $15,000 per day for manufacturers, sellers and operators. Warning-label requirements are also part of the state&#x27;s child-safety push.</p>
+
+<p>New York follows California&#x27;s four-year moratorium on selling or manufacturing AI toys for children under 16, and Pennsylvania is weighing similar action. Hochul has signaled broader AI safety proposals for 2027, including independent experts embedded in companies and containment plans for failures. The practical gap is the one parents face now: the delay means AI-enabled toys remain legal to buy through the holidays even as regulators conclude the category lacks adequate safeguards.</p>
+
+<p>*Published November 26, 2026 · Source: Tom&#x27;s Hardware · <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/new-york-governor-kathy-hochul-signs-ban-on-ai-chatbot-toys-backed-by-usd15-000-daily-fines-takes-effect-in-90-days-after-holiday-rush*" target="_blank">https://www.tomshardware.com/tech-industry/artificial-intelligence/new-york-governor-kathy-hochul-signs-ban-on-ai-chatbot-toys-backed-by-usd15-000-daily-fines-takes-effect-in-90-days-after-holiday-rush*</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Which benchmarks survive Ergo&#x27;s release.</strong> Amazon&#x27;s claims are self-run and its held-out FMR-Bench is proprietary; independent re-runs of DeepSWE and Terminal-Bench 4.0, plus real-world reliability at $1/$3 pricing, will determine whether &quot;open-weights frontier&quot; holds up outside marketing.</li>
+<li><strong>How labs handle abuse-enforcement false positives.</strong> Weli&#x27;s account is the clearest public example yet of a paying customer losing a model with no appeal path. Expect pressure for appeals channels, evaluation-traffic allowlists and notice periods — the same gaps that make enterprise buyers hedge across providers.</li>
+<li><strong>The Character.AI sale and the child-safety regulatory wave.</strong> A court ruling on whether 2.1 million minors&#x27; chats can be sold will set precedent for data in bankruptcy, while New York and California are effectively building a state-level AI toy regime that federal policy has not addressed.</li>
+</ul>
+</body></html>
