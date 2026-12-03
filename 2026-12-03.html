@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-03</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-03</h1>
+
+<h2>Executive Summary</h2>
+<p>The dominant theme of the past 24 hours is AI leaving the cloud: Anthropic&#x27;s Claude becomes deployable inside customer data centers via AWS AI Factories, with Amazon&#x27;s new Nitro v7 isolation guaranteeing that neither AWS nor Anthropic can see prompts or outputs. Google used the same day to ship real-time speech models — Gemini 4 Live and Gemini 4 Live Translate — across the Gemini app, Translate, Meet and its upcoming smart glasses, while DeepMind released CellGemma, a small open model for virtual cancer-drug screening. On the agent side, OpenAI expanded its proactive &quot;dots&quot; agents to ChatGPT Plus worldwide and deepened a Salesforce integration, and Perplexity published a postmortem on an autonomous AI-driven intrusion campaign against its cloud accounts. Security and science were the other threads: the NSA urged an immediate post-quantum migration, and researchers demonstrated Gemini agent teams improving quantum algorithms with machine-checked proofs.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Google&#x27;s Gemini 4 Live lands in Antigravity as a real-time voice layer for coding agents</h3>
+<p>Google launched Gemini 4 Live and Gemini 4 Live Translate on December 2, describing them as successors to Gemini 3.8 Live and Gemini 3.5 Live Translate with sharply reduced latency and improved reasoning for real-time voice. The company says the models support conversations and live speech translation across more than 70 languages, and adds over 2,000 preset voices available to developers in Google AI Studio and the Gemini Live API.</p>
+
+<p>For developers, the notable detail is distribution: Gemini 4 Live is &quot;already available in Antigravity,&quot; Google&#x27;s agent-first IDE, and is rolling out in the Gemini app and Search. Google frames the latency work as fixing a familiar voice-agent tradeoff — fast models mishandle complex requests while stronger models leave callers waiting — and the same argument applies to driving coding agents by voice.</p>
+
+<p>Both models are available now in AI Studio and the Gemini Live API, with Gemini 4 Live Translate rolling out in Google Translate and Google Meet and both heading to Gemini for business and Google&#x27;s intelligent eyewear, which launches December 10.</p>
+
+<p>Published December 2, 2026 · Google (The Keyword) · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Claude can now run inside customer data centers through AWS AI Factories</h3>
+<p>Anthropic and AWS announced at re:Invent that Claude — long cloud-only — can be served on premises through AWS AI Factories, where customers supply data center space, power and cooling and AWS builds and operates the deployment to the same standards as an AWS Region. Inference runs entirely on infrastructure in the customer&#x27;s own facility, via Amazon Bedrock, so inputs and outputs never leave the premises. The pair also introduced Claude Managed Agents for Amazon Bedrock in public preview.</p>
+
+<p>AWS attributes Anthropic&#x27;s willingness to allow this to Nitro v7, which isolates workloads so neither the model provider nor AWS can access prompts, outputs or uploads — preventing either party from harvesting &quot;context exhaust&quot; for training. Anthropic frames the offering around regulated customers: chip designers protecting IP, trading firms, national cyber-defense agencies and banks such as Türkiye&#x27;s Akbank operating under data-residency rules. It is available in approved geographies, with pricing handled through account teams. The strategic logic cuts both ways — for Anthropic it is a route into the most regulated buyers at a moment when enterprises are gravitating toward open-weight models they can self-host.</p>
+
+<p>Published December 2, 2026 · Anthropic · <a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories" target="_blank">https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories</a></p>
+
+<h3>DeepMind&#x27;s CellGemma predicts how human cells respond to drugs on a single workstation GPU</h3>
+<p>Google DeepMind released CellGemma, an open biological foundation model built on the Gemma 4 E4B architecture that predicts how human cells react to treatments so researchers can run large virtual screens before touching a lab. Its small footprint means a single modern workstation GPU can host large-scale screens affordably.</p>
+
+<p>Two design choices stand out. The model has nearly 20,000 dedicated tokens for human genes, so unfamiliar gene names aren&#x27;t fragmented, and each cell is represented as a &quot;cell sentence&quot; of active genes paired with biological context — molecular structure for chemical drugs, local protein networks for gene and cytokine targets. CellGemma is also trained to report only genes that shift relative to the expected average response, rather than wasting capacity predicting thousands of unchanged background genes.</p>
+
+<p>DeepMind says CellGemma was the only model in its study to beat the population average across all 32 benchmark evaluations. Weights are available on Hugging Face, with Colab and Google AI Edge access paths.</p>
+
+<p>Published December 2, 2026 · Google DeepMind · <a href="https://deepmind.google/models/gemma/cellgemma/" target="_blank">https://deepmind.google/models/gemma/cellgemma/</a></p>
+
+<h3>OpenAI brings proactive &quot;dots&quot; agents to ChatGPT Plus worldwide</h3>
+<p>OpenAI made its dots — personal agents that take on ongoing responsibilities and keep working between conversations — available to ChatGPT Plus subscribers globally, and expanded access across the EEA, the UK and Switzerland. Dots are now on Plus, Pro, Business Standard and Business Premium, and are enabled by default for ChatGPT Enterprise.</p>
+
+<p>OpenAI&#x27;s examples emphasize long-running vigilance rather than one-shot answers: spotting an internet-bill increase and shopping for a better deal, noticing a TV bought weeks earlier is now $300 cheaper and preparing a price-match refund request for approval, watching apartment listings across sites, or catching a scheduling conflict at a volunteer event and rearranging shifts.</p>
+
+<p>The same day, OpenAI expanded its Salesforce partnership, adding a beta plugin that brings Marketing Cloud and Revenue Cloud workflows plus new Sales Cloud skills into ChatGPT, and lets teams delegate work to dots from ChatGPT or Slack under existing Salesforce permissions. The pairing signals a push to position agents as persistent coworkers inside enterprise systems of record.</p>
+
+<p>Published December 2, 2026 · OpenAI · <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank">https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/</a></p>
+
+<h3>Perplexity postmortem details an autonomous AI hacker campaign against frontier-model access</h3>
+<p>Perplexity published a postmortem on a cyberattack that ran through the first week of November, in which an AI-driven attacker spent days quietly collecting credentials before flooding its servers with privilege-escalation attempts aimed at hijacking the company&#x27;s Amazon Bedrock account. Perplexity says it fended the campaign off.</p>
+
+<p>The unusual part is visibility: Perplexity located one of the command-and-control servers, which had been left exposed to the internet, giving an unusually complete view of the operation. The attack used an open-source harness called Cairn, similar to the Artex harness implicated in other recent intrusions. At least two other unnamed companies — &quot;Company A&quot; and &quot;Company B&quot; — were targeted the same way, and in every case the objective was accounts with access to frontier models.</p>
+
+<p>TechCrunch, which reported the postmortem, notes the episode is a reminder of how chaotic AI-powered attacks have become for security teams, and that the target set makes model access itself a high-value credential to protect.</p>
+
+<p>Published December 2, 2026 · TechCrunch (reporting Perplexity&#x27;s postmortem) · <a href="https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/" target="_blank">https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/</a></p>
+
+<h3>NSA urges &quot;immediate transition&quot; to post-quantum cryptography</h3>
+<p>The NSA published a press release advising operators of National Security Systems to immediately accelerate migration to post-quantum cryptography, warning that organizations must transition before outdated systems can be exploited. A joint statement with ONCD and CISA accompanied the advisory.</p>
+
+<p>Cryptographer Filippo Valsorda&#x27;s reading, published the same day, is that the practical message is &quot;move to PQC now, much faster than you planned.&quot; He notes that when the NSA says PQC it means ML-DSA and ML-KEM, the only general-purpose algorithms its CNSA 2.0 guidance permits; CNSA 2.0 specifically requires the largest parameter sets (ML-DSA-87, ML-KEM-1024) because it uniformly targets 256-bit security. He observes that the headline says &quot;PQC&quot; rather than &quot;CNSA 2.0,&quot; with the stricter guidance relegated to a footnote — which he reads as a sign there is no new concern about the algorithms themselves, just urgency about deployment. The advisory&#x27;s direct relevance to AI is that model-serving infrastructure, long-lived credentials and signed agent artifacts all inherit the same migration debt.</p>
+
+<p>Published December 2, 2026 · NSA (analysis via Filippo Valsorda) · <a href="https://words.filippo.io/nsa-advisory/" target="_blank">https://words.filippo.io/nsa-advisory/</a></p>
+
+<h3>Gemini agent teams find faster quantum algorithms, with Lean proofs attached</h3>
+<p>Google DeepMind published results from using teams of Gemini 4 agents to improve well-known quantum algorithms, producing more efficient circuits for tasks relevant to fusion-energy modelling, chemistry and enzymes. Optimized circuits matter because even the best known quantum algorithms for some applications demand more resources than early error-corrected hardware will offer.</p>
+
+<p>Since these circuits can&#x27;t be tested on classical machines or today&#x27;s small quantum processors, correctness had to be proven mathematically: each result was verified in Lean, a formal theorem prover. Independent agent teams worked the same problems and met every four hours in a virtual conference to trade and debate ideas, with computational cost falling as better solutions accumulated until the experiment concluded.</p>
+
+<p>DeepMind open-sourced its Lean library for quantum algorithms, problem specifications and verified solutions on GitHub, arguing the approach offers mathematical correctness guarantees plus a way to steer research by specifying problems and supervising progress. The team notes the circuits would still exceed near-term hardware budgets, but calls the improvements significant.</p>
+
+<p>Published November 23, 2026 · Google DeepMind · <a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/" target="_blank">https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/</a></p>
+
+<h2>What to Watch</h2>
+<ul>
+<li><strong>On-prem frontier models as a competitive front.</strong> Amazon&#x27;s claim that Nitro v7 isolation is what unlocked Claude on premises sets a template other labs may have to match as regulated buyers weigh open-weight alternatives; watch whether Google and OpenAI follow with comparable attestation-backed offerings.</li>
+<li><strong>Agent credential theft.</strong> The Perplexity postmortem names model access as the attacker&#x27;s objective across three companies. Expect more scrutiny of how Bedrock and similar control planes authenticate agents, and of harnesses like Cairn.</li>
+<li><strong>Voice as the coding interface.</strong> Gemini 4 Live shipping inside Antigravity first is a deliberate signal; if latency holds up, hands-free agent orchestration may become a differentiator rather than a demo.</li>
+</ul>
+</body></html>
