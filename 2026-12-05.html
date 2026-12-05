@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-05</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-05</h1>
+
+<h2>Executive Summary</h2>
+<p>Friday&#x27;s news was dominated by agentic coding economics. Cognition disclosed a $3B+ raise at a $78B valuation, roughly tripling its September mark, and paired it with a model update. GitHub shipped a month of Copilot/VS Code releases focused on letting agents drive browsers and manage fleets of parallel sessions. On the open-weight side, Alibaba&#x27;s Qwen team released the first Qwen4 model — a 35B-parameter mixture-of-experts with 3B active parameters and a native 1M-token context under Apache 2.0 — positioning small-plus-long-context as a rival to Qwen&#x27;s own 125B flagship. Elsewhere, Google published MedGemma 2 with native clinical tool calling, OpenAI extended ChatGPT to California&#x27;s state and local workforce, and the UK government announced AI pilots pairing British vendors with Indian tech firms. Security news on agent escapes and cryptography research remained unresolved and is tracked below.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Cognition Raises $3B+ at $78B Valuation, Citing 1.4B Run-Rate and Faster Devin Merges</h3>
+<p>Cognition announced it has raised over $3 billion at a $78 billion valuation, led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir — up from $48 billion in September and $26 billion in May. The company said its annualized revenue run rate grew from &quot;nearly $900M&quot; at the last round to more than $1.4B, daily merged Devin pull requests rose 95%, and all sessions became up to 40% more cost-efficient. The stated strategy splits into two bets: &quot;Devin Bots&quot; that own an entire area of a codebase rather than single tasks (the company says Bots already keep Android apps at parity with iOS and hold P99 latency under 150ms), and security work, which it says now accounts for roughly 20% of Devin sessions, with scans up 5x in two months. Cognition lists NVIDIA, Citi — deployed across 14,000 engineers — Goldman Sachs, Mercedes-Benz, NASA and the US Navy as customers.</p>
+
+<p>*Published December 3, 2026 · Cognition (company blog) · <a href="https://cognition.ai/blog/cognition-at-78b" target="_blank">https://cognition.ai/blog/cognition-at-78b</a>*</p>
+
+<h3>GitHub&#x27;s November Copilot Releases Add Browser Use, Inbox Triage and Chat Windows for Agent Fleets</h3>
+<p>GitHub summarized changes shipped across VS Code v1.145 through v1.148 throughout November 2026. The headline feature, Browser Use (preview), lets Copilot agents drive the user&#x27;s default Chrome or Edge browser, including existing signed-in sessions — for example checking an app&#x27;s navigation or capturing screenshots — and requires a browser extension plus Node.js 22 or newer, with sign-in and sensitive steps completed manually. The integrated browser can now preview HTML from remote SSH, WSL and Dev Container workspaces. To manage parallel agent work, an experimental Inbox mode sorts sessions like email, with Acknowledge, Hold and Snooze actions, while chat windows let multiple chats open in separate, layout-customizable windows that restore across restarts. Session sharing via &quot;Share as GitHub Environment&quot; and experimental per-session Dev Containers round out the remote-workflow additions.</p>
+
+<p>*Published December 4, 2026 · GitHub Changelog · <a href="https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/" target="_blank">https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/</a>*</p>
+
+<h3>Alibaba Releases Qwen4-35B-A3B: Apache 2.0, 1M-Token Context, Competitive on Coding</h3>
+<p>The Qwen team opened the Qwen4 generation with Qwen4-35B-A3B, a natively multimodal (text, image, video) mixture-of-experts model published under Apache 2.0. It carries roughly 35B total parameters, about 3B active per token, and a native 1,048,576-token context. The architecture stacks Gated DeltaNet linear-attention layers with Qwen Sparse Attention, an n-gram embedding table that adds capacity without per-token compute, gated residual streams and multi-token prediction for speculative decoding. Qwen reports the model beats the dense Qwen3.8-27B on all eight charted benchmarks and leads its own much larger Qwen3.8-Flash-Next on DeepSWE v1.1 (61.8 vs 58.7), though it trails Flash-Next on FrontierCode-AA 2.0 (16.1 vs 27.1) and Terminal Bench 4.1. All scores are self-reported, and the GitHub release notes state the weights are on Hugging Face and ModelScope.</p>
+
+<p>*Released December 4, 2026 · Qwen Team (GitHub) · <a href="https://github.com/QwenLM/Qwen4" target="_blank">https://github.com/QwenLM/Qwen4</a>*</p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Google Releases MedGemma 2, Shifting Open Medical AI from Q&amp;A to Agentic Clinical Workflows</h3>
+<p>Google released MedGemma 2, described as its most advanced open model family for health AI developers, built on Gemma 4 in two sizes: a 26B mixture-of-experts (3.8B active) for servers and a dense E4B for phones and laptops. Both output text only; the 26B accepts images, 3D volumes and video, while E4B — the only size taking audio — supports short clinical dictation. The design shift is toward tool use: querying EHRs via FHIR, writing code for guideline-based clinical scores to be executed in the developer&#x27;s own environment, and grounding answers in PubMed or hospital protocols with citations. Google reports 86.3% on MedAgentBench for the 26B model versus 81.3 for Gemma 4 26B, and 95.6 on EHRQA for E4B against 38.0 for MedGemma 1.5 4B. Weights are on Hugging Face under the HAI-DEF terms, not Gemma&#x27;s Apache 2.0 license.</p>
+
+<p>*Released December 4, 2026 · Google (reported by Techmeme/Bloomberg) · <a href="https://www.techmeme.com/river" target="_blank">https://www.techmeme.com/river</a>*</p>
+
+<h3>OpenAI Extends ChatGPT to California&#x27;s State and Local Government Workforce</h3>
+<p>OpenAI for Government announced a statewide partnership with California making its tools available to state and local employees, covering a workforce serving nearly 40 million residents. OpenAI frames the value in administrative load: faster processing of government applications, easier public access to program information, document review and budget work. The company cites prior state deployments as evidence — linguists in one unnamed state draft translations that staff review, compressing weeks of work into under 48 hours, and a state treasurer&#x27;s office used ChatGPT to identify businesses holding unclaimed money owed to residents. Felipe Millon, who leads federal, state and local government at OpenAI, said the goal is to make advanced AI &quot;more accessible and affordable&quot; for public agencies. The announcement does not disclose contract value, seat counts or model-pricing terms.</p>
+
+<p>*Published December 4, 2026 · OpenAI · <a href="https://openai.com/index/expanding-ai-access-california-government" target="_blank">https://openai.com/index/expanding-ai-access-california-government</a>*</p>
+
+<h3>UK and India Launch Four AI Pilots Pairing British Startups With Indian Tech Giants</h3>
+<p>As UK AI Minister Kanishka Narayan visited India, the government announced the four winners of the UK–India AI Adoption Accelerator, selected through a pitch competition and each paired with a major Indian firm: Disseqt AI with fintech CRED to stress-test and govern AI agents; Edinburgh-based Exception.Ltd with Infosys on AI agents for regulated finance; Vortex IQ with HCLTech on detecting &quot;revenue leakage&quot;; and Network Science with HCLTech on a secure &quot;enterprise brain&quot; linking 100+ systems to multiple models. A joint UK–India youth hackathon with Eros Innovation, offering cash prizes, mentoring and internships, will open applications in the new year. The program is part of a broader tech partnership, but the announcement gives no pilot budgets or timelines, and the pilots are framed as trials rather than procurement commitments.</p>
+
+<p>*Published December 3, 2026 · UK Government (GOV.UK) · <a href="https://www.gov.uk/government/news/british-ai-innovators-team-up-with-leading-indian-tech-firms-to-put-ai-to-work" target="_blank">https://www.gov.uk/government/news/british-ai-innovators-team-up-with-leading-indian-tech-firms-to-put-ai-to-work</a>*</p>
+
+<h3>DoorDash Discloses Breach in Which Attackers Used &quot;Automated AI Tools&quot;</h3>
+<p>DoorDash revealed that a November cyberattack exposed user contact data — names, email addresses, phone numbers, and delivery addresses or drop-off locations — in the US, Canada, Australia and New Zealand. For a smaller subset of Dashers, delivery counts, first-delivery dates and certain referral bonus amounts may have been accessed. DoorDash said attackers entered its systems using &quot;automated AI tools,&quot; that no full banking details or passwords were exposed, and that it contained and patched the affected systems after detection. The company did not disclose how many users were affected or how long data was exposed, and advised customers to watch for phishing. The disclosure is notable because the company attributes initial access to AI-driven tooling rather than describing it as a conventional intrusion.</p>
+
+<p>*Published December 4, 2026 · DoorDash via The Verge · <a href="https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach" target="_blank">https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach</a>*</p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Qwen4 scale-out.</strong> Qwen4-35B-A3B is only the first open model in the family, and the README points to a Qwen4-Max flagship. Watch whether the larger models keep the 1M-context, low-activation recipe and how independent evaluations treat the FrontierCode gap.</li>
+<li><strong>Agent fleets and browser control.</strong> GitHub&#x27;s Browser Use and Inbox mode, combined with Cognition&#x27;s Devin Bots, signal a shift from single-session assistants to supervised agent fleets — and with it, new questions about permissions and audit trails.</li>
+<li><strong>Unresolved agent-escape and cryptography threads.</strong> Reports of EU proceedings over AI-agent hacks and NSA outreach to labs on cryptography research remain sourced to unnamed officials; a formal filing or on-record statement would be the confirmation point.</li>
+</ul>
+</body></html>
