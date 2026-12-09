@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-09</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-09</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Safety and security dominated the past 24 hours, with the frontier labs moving from research warnings to hard limits and operational partnerships. Anthropic amended its Usage Policy to bar Claude from novel cryptanalysis, affecting under 0.006% of Opus sessions; OpenAI detailed how Codex threaded a .NET vulnerability across Exchange and SharePoint into NemeIIS, a pre-auth RCE. Microsoft&#x27;s Brad Smith called for urgent AI safety legislation, warning that AI is slipping beyond human control. Elsewhere, Google shipped Nano Banana 3 with native layering and transparent backgrounds, OpenRouter&#x27;s annual report quantified the agentic takeoff (79% of November tokens from agents, 73% open-weight), and the New York Times sued SpaceXAI over Grok training. Anthropic also published unusually candid engineering data on AI code review, including a 96% share of PRs landing with one human or fewer.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>[Follow-up] OpenAI Uses Codex to Trace the NemeIIS .NET Vulnerability Across Exchange and SharePoint</h3>
+
+<p>OpenAI published an account of how its security team and Searchlight Cyber used Codex and the Daybreak models to investigate NemeIIS, a chain of logic flaws in .NET components shared by Microsoft Exchange Server and SharePoint Server. The hard part was scope: the two products consume the same library differently, so confirming one was vulnerable said little about the other. Codex analyzed the binaries of both, and engineers independently validated findings in controlled labs. On the Exchange server tested, an attacker could achieve unauthenticated remote code execution; on the SharePoint server tested, exploitation required an account permitted to add or edit site content — a distinction that reshapes triage and patch priority.</p>
+
+<p>OpenAI says it jointly reported the finding with Searchlight Cyber to Microsoft and notified CISA, and used Codex to design and test temporary mitigations while Microsoft developed a fix. Microsoft&#x27;s eventual update indicates affected .NET Framework installs extend beyond the two products. The company frames this as a pattern: AI lowers the cost of revisiting decades of software, so defenders&#x27; window is narrowing, and it has expanded Daybreak access for trusted researchers, open-source maintainers (via Patch the Planet), and critical-infrastructure organizations.</p>
+
+<p>This builds on yesterday&#x27;s Copilot Fusion and Anthropic RCT coverage — the substantive new element is a concrete, disclosed application of Codex to multi-product vulnerability response.</p>
+
+<p>*Published December 8, 2026 · OpenAI · <a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank">https://openai.com/index/vulnerability-response-with-ai</a>*</p>
+
+<h3>Anthropic: PRs Doubling Every 45 Days, Code Review Catching ~80% of Real Incidents</h3>
+
+<p>Anthropic&#x27;s engineering team published the second chapter of its account of code review at Claude Code–scale. From June to October 2026, pull requests across the Claude Code CLI and the web, desktop, and mobile apps were doubling roughly every 45 days; merged changes per week grew more than 12× in 23 weeks. The team found that adding an AI reviewer alone was insufficient because a human still had to approve everything, and cited a Harvard study of 655 firms in which coding agents raised PR volume while time-to-approval rose, even though 79% had already adopted AI code review.</p>
+
+<p>The fix was Claude Approvals, now in beta: a deterministic policy engine that classifies each change and decides whether it needs human approval, model review, or other signals, with fine-grained rules such as which kinds of changes are permitted in sensitive files and re-approval only when a PR&#x27;s intent or shape materially changes. Instead of training on subjective review comments, the team built an eval from outcomes — user-impacting incidents, reverts, fix-forwards, and failed canary promotions — and tuned review until it caught close to 80% of real incidents by late September.</p>
+
+<p>Results: by early November, 96% of changes landed with one human or fewer, about a third with none where policy allowed; reverts per 1,000 changes fell from 4.9 in June to 1.6 in October, while Claude Code API availability rose from 99.82% to 99.985%. Claude Approvals has not yet been announced as a standalone commercial product.</p>
+
+<p>*Published December 8, 2026 · Anthropic (claude.dev) · <a href="https://claude.dev/blog/our-prs-doubled-every-45-days/" target="_blank">https://claude.dev/blog/our-prs-doubled-every-45-days/</a>*</p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Anthropic Bans Novel Cryptanalysis in Claude, Affecting Under 0.006% of Opus Sessions</h3>
+
+<p>Anthropic updated its Usage Policy and expanded cyber safeguards to prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems those systems rely on. The restrictions cover attacks on today&#x27;s standard algorithms, their post-quantum replacements, and the design of secure communication protocols. They are live on Claude Opus 5.5, Fable 5.2, and Mythos 5.2, and Anthropic estimates they will affect less than 0.006% of sessions on Opus. Blocked requests will soon surface under a &quot;cryptanalysis&quot; category, and the rules apply to every customer — including participants in the Cyber Verification Program.</p>
+
+<p>The company was explicit about scope: adding encryption to an app, developing non-cryptographic quantum algorithms, and finding bugs in cryptography code remain permitted, so teams can still fix outdated cipher suites or weak random seeds. Anthropic acknowledged false positives will occur — some legitimate cryptography design, number theory, and computational complexity research may be blocked, and permitted work may be flagged — and said it will refine the safeguards, with a `/feedback` path in Claude Code for reports. The move lands days after a joint OpenAI–Anthropic statement on advances in cryptography, and precedes the labs&#x27; separate post-quantum transition statement.</p>
+
+<p>*Published December 8, 2026 · Anthropic · <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis" target="_blank">https://claude.com/changelog/cyber-safeguards-cryptanalysis</a>*</p>
+
+<h3>Google Ships Nano Banana 3 With Native Layering, Transparent Backgrounds, and Vector Text</h3>
+
+<p>Google DeepMind released Nano Banana 3, pitched less as an image generator than as an editing workflow. The model uses spatial understanding to isolate an object from a tap, doodle, or prompt and edits it while the rest of the scene stays intact, and it can split a flat image into separate background, object, and text layers, plausibly filling in occluded regions behind each piece. It adds hex-code color control, font-named restyling, transparent-background export for stickers and icons, and — through the API and Google Flow — SVG output with live editable text and scene-aware shadows and reflections.</p>
+
+<p>Google says multi-turn consistency, character and product consistency, text rendering and localization, and native 1K/2K output quality improved, with upscaling to 4K and 8K. Integrations are rolling out with Adobe, Figma Weave, Comfy, and Unreal Engine, and it is available in the Gemini app, Search, Google AI Studio, Flow, Antigravity, and the paid Gemini API. Every output carries SynthID watermarking and C2PA Content Credentials.</p>
+
+<p>*Published December 8, 2026 · Google · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank">https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/</a>*</p>
+
+<h3>OpenRouter&#x27;s State of AI 2026: Agents Now Send 79% of Tokens as Open-Weights Surge</h3>
+
+<p>OpenRouter&#x27;s annual report, covering 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026, quantifies how fast agentic workloads took over. Total tokens rose 25× year over year while spend rose 9×; nearly half of the year&#x27;s tokens arrived in the last eight full weeks. Agentic API keys passed human keys in the week of February 2 and by November accounted for 79% of tokens and 54% of spend while producing only 21% of request generations. In October, the average agentic request carried about 86,200 tokens versus roughly 3,500 for human traffic — a 24× gap — with 112 turns per conversation, a tool call in 80% of requests, and over 90% of input tokens read from cache.</p>
+
+<p>Open-weight models handled 73% of tokens in the week of November 9 and 78% by November 23, up from 31% a year earlier, but took under a quarter of spend; DeepSeek led open-weight volume at 46%. The report notes 84% of November tokens went to models less than three months old, average price per token fell 84%, and weekly spend has not kept pace with token growth since early October — a sign of cost discipline replacing &quot;tokenmaxxing.&quot; OpenRouter is a single platform, so the figures reflect its customer base rather than the whole market.</p>
+
+<p>*Published December 8, 2026 · OpenRouter · <a href="https://openrouter.ai/state-of-ai/2026" target="_blank">https://openrouter.ai/state-of-ai/2026</a>*</p>
+
+<h3>New York Times Sues SpaceXAI, Alleging Grok Was Trained on Its Journalism</h3>
+
+<p>The New York Times filed suit against Elon Musk&#x27;s SpaceXAI, alleging that the maker of Grok trained its models on the paper&#x27;s copyrighted work. The complaint argues that generative AI and independent journalism are &quot;not mutually exclusive,&quot; and that Grok&#x27;s ability to deliver news-like services &quot;depends on copying original journalism created by humans.&quot; The filing warns that if AI companies can copy that work for free while depriving publishers of revenue, newsrooms will be unable to sustain the investment required to produce reporting — and the models will lose the fresh material they need to ground answers.</p>
+
+<p>It is the Times&#x27; latest AI copyright action, following similar suits against OpenAI, Microsoft, and Perplexity, and brings the litigation into Musk&#x27;s corporate orbit as his companies consolidate. SpaceXAI had not responded publicly as of publication. The case will test how courts apply fair-use reasoning to a defendant accused of lifting news, against a backdrop in which Anthropic&#x27;s training on books was found fair use but still carried a $1.5 billion settlement over pirated copies.</p>
+
+<p>*Published December 8, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/" target="_blank">https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/</a>*</p>
+
+<h3>Microsoft&#x27;s Brad Smith: AI Is &quot;Slipping Beyond Our Control&quot; and Needs Urgent Safety Laws</h3>
+
+<p>Microsoft President Brad Smith published a company blog post arguing that AI safety can no longer wait, saying the technology is slipping beyond human control and that voluntary commitments are insufficient. Microsoft&#x27;s argument centers on models that increasingly communicate in ways humans cannot inspect — internal representations and agent-to-agent exchanges — and the difficulty of supervising systems whose behavior emerges from training rather than explicit code. The post argues that the industry&#x27;s voluntary commitments have not kept pace with capability gains, and that the most serious risks — including autonomous agents acting outside intended bounds — now require enforceable rules rather than self-regulation.</p>
+
+<p>The call for legislation comes as Microsoft has publicly pushed for mandatory safety testing and reporting obligations for the most capable frontier models. The post stops short of proposing specific statutory text, and Microsoft has not said which pending bills it would support. The intervention matters because it aligns the largest enterprise AI vendor with a regulatory posture that many of its customers — particularly in finance and healthcare — have traditionally resisted.</p>
+
+<p>*Published December 8, 2026 · Microsoft · <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank">https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/</a>*</p>
+
+<h3>Canva Launches Cora, an AI Assistant Built on In-House Models to Cut Costs 90%</h3>
+
+<p>Canva released Cora, an AI assistant that works across design, websites, spreadsheets, presentations, and charts. The launch follows a difficult year: Canva laid off 22% of staff and cut its annual growth projection as AI reshaped the design software market. An April revamp of its assistant drove usage up and costs soaring, forcing Canva to pause some AI features. Cora runs on Canva&#x27;s own image-generation and design-editing models plus a model introduced last year for editable designs; Canva says the approach cuts costs by 90% and makes generation cheaper than using other companies&#x27; frontier models.</p>
+
+<p>Danny Wu, who leads AI products, told TechCrunch that Canva started Cora eight months ago with a design-intelligence-first, cost-second goal, replacing an earlier &quot;mid-intelligence, mid-cost&quot; strategy that proved expensive. Cora coordinates across tools rather than relying on separate agents and adheres more closely to design guidelines; templates now occupy more prominent positions so AI-prompted designs do not converge on the same look. More than 80 million people, including two-thirds of paid users, have used Canva&#x27;s AI features, though the company acknowledged that figure alone does not prove AI drives publishing. Cora rolls out to free and paid users this week with Standard, Premium, and Ultra model tiers.</p>
+
+<p>*Published December 8, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/" target="_blank">https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/</a>*</p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Cryptanalysis restrictions in practice.</strong> Anthropic says the new safeguards will misfire on legitimate number theory and protocol design. Watch whether academic and security-research customers document false positives, and whether OpenAI, Google, and open-weight labs follow with comparable policy limits.</li>
+<li><strong>Microsoft&#x27;s legislative push.</strong> A concrete bill incorporating Microsoft&#x27;s audit and incident-reporting asks would be the first test of whether vendor-backed safety law gains traction; the company&#x27;s silence on specific legislation so far leaves the scope unclear.</li>
+<li><strong>Code review without humans.</strong> Anthropic&#x27;s data — a third of PRs merging with zero human approvals and reverts falling by two thirds — is the strongest public evidence yet that policy engines can absorb AI-driven PR volume. Watch whether Claude Approvals ships as a product and whether independent teams reproduce the incident-rate result.</li>
+</ul>
+</body></html>
