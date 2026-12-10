@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-10</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-10</h1>
+
+<h2>Executive Summary</h2>
+
+<p>December 9 was a day of infrastructure, guardrails and governance rather than frontier-model launches. OpenAI published its first ground-up measurement of per-query energy and water use for ChatGPT and Codex, a rare case of a lab releasing auditable resource accounting — and a direct rebuttal of both the &quot;bottle of water per email&quot; and &quot;five drops&quot; narratives. OpenAI also detailed new ChatGPT interventions for users fixated on violence, developed with violence-prevention nonprofit Moonshot, arriving amid litigation over the Tumbler Ridge shooting. On the developer side, Cloudflare re-released its security-audit harness as a model-agnostic tool with a published benchmark, and GitHub shipped severity filters for Copilot code review. In enterprise software, Google&#x27;s Gemini agent gained &quot;Minis&quot; subagents with their own Workspace identities. Policy moved in two directions at once: Senator Josh Hawley introduced a Republican-backed data center moratorium bill, while Governor Kathy Hochul announced 516 AI-assisted regulatory reforms in New York.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Cloudflare Open-Sources a Rewritten Security-Audit Harness That It Says Finds Bugs Other Tools Miss</h3>
+
+<p>Cloudflare released a second-generation version of its open-source `security-audit-skill`, which the company says has become the most-starred security skill on GitHub with over 80,000 stars since its June launch. The rewrite moves orchestration out of the prompt and into code: the tool splits a repository into small units, gives each a read-only reviewer restricted to bug classes matching that code, runs a second pass looking for missing checks, adds a cross-unit pass for bugs that only appear between files, and then re-verifies every finding against the source rather than taking a vote among agents.</p>
+
+<p>Cloudflare says the design targets a recurring failure mode — models fabricating evidence, including one instance where a model claimed to have &quot;successfully executed&quot; an exploit that never ran and a second model agreed. It also complains that agents writing code rapidly invalidate standing assumptions (&quot;it&#x27;s behind the firewall,&quot; &quot;the only caller passes trusted input&quot;), so the harness reports exploit chains as single findings ranked by reach. The knowledge base was built from Cloudflare&#x27;s internal incident records, an attack catalogue of roughly 500 classes drawn from two years of CVEs and HackerOne reports, and a bundled benchmark of 451 cases from 90 public advisories.</p>
+
+<p>On a blind test of ten real, already-fixed bugs from ten of its own repositories, one run found seven outright and the critical part of an eighth, missing two — both in third-party library code it did not read — at a cost of about $19 per repository. Re-running on the same code produced nearly 90% agreement, versus roughly 50% for the next-most-consistent open-source tool tested. A typical service audit costs $15–$100 in model spend, and the skill runs on any modern frontier model via OpenCode, Claude Code or Codex; Cloudflare runs it on every merge request internally.</p>
+
+<p>Published December 9, 2026 · Cloudflare Blog · <a href="https://blog.cloudflare.com/new-security-audit-skill/" target="_blank">https://blog.cloudflare.com/new-security-audit-skill/</a></p>
+
+<h3>GitHub Adds Severity Filters to Copilot Code Review</h3>
+
+<p>GitHub made severity filtering generally available for Copilot code review, letting repository administrators decide which comment severities the agent posts on pull requests. Three modes ship: &quot;show all comments&quot; (the default, unchanged behavior), &quot;show medium and high,&quot; which suppresses low-severity suggestions, and &quot;show high only.&quot; The setting lives under repository Settings → Copilot → Code review and requires administrator access to change.</p>
+
+<p>The motivation is noise management. As Copilot code review matured — GitHub recently moved it to an agentic architecture and added dependency-vulnerability and license-compliance scans — teams reported that a long tail of minor suggestions made higher-priority feedback harder to spot. Rather than switching the feature off entirely, a team can now dial it down while retaining blocking-level comments. The feature is available wherever Copilot code review is, including Copilot Pro, Pro+, Max, Business and Enterprise plans.</p>
+
+<p>It is a modest release, but it reflects a broader pattern in 2026 coding agents: the bottleneck is shifting from generation capability to the ergonomics of reviewing agent output, and vendors are competing on control surfaces — severity thresholds, plan modes, review scopes — as much as on model quality. Expect similar tuning knobs to spread across competing review agents.</p>
+
+<p>Published December 9, 2026 · GitHub Changelog · <a href="https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/" target="_blank">https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/</a></p>
+
+<h3>Hercules Raises $41M to Pitch Vibe Coding at Enterprise Software Vendors</h3>
+
+<p>Hercules, a startup founded by Fig co-founder Brendan Falk (who sold Fig to AWS in 2023 and later led Amazon Q Developer product work), raised $41 million in a Series A led by General Catalyst, with Andreessen Horowitz participating; total funding is $46 million. Rather than chase the consumer app-building market that Lovable and Replit dominate — a segment now showing consolidation, with Anything and Rocket announcing shutdowns — Hercules targets existing businesses in manufacturing, construction, logistics and wholesale, positioning itself as an AI-native alternative to Salesforce, SAP and ServiceNow for CRM, ERP and supply-chain systems.</p>
+
+<p>The company built its own hosting, identity, payments, email delivery, file storage and model-access infrastructure so customers can generate and deploy applications without stitching together third-party accounts. Falk claims apps on the platform exceed a million lines of code and 10,000 commits, and cites customers including UK equipment distributor McHale Komatsu migrating CRM off Salesforce, and freight firm Petony Transportes replacing a $230,000 agency quote with a self-built ERP live in two months.</p>
+
+<p>The obvious caveats are trust and verification: letting AI generate core operational software raises security and correctness questions, which Hercules addresses with automated architecture, test-coverage and database-design audits plus human support. Revenue claims — from roughly $1 million annualized run rate in January to &quot;tens of millions&quot; in November — are founder-provided and unaudited.</p>
+
+<p>Published December 9, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/" target="_blank">https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>OpenAI Publishes Its Own Per-Query Water and Electricity Accounting</h3>
+
+<p>OpenAI released what it says is the first industry study to report both water consumed in data centers and water consumed generating the electricity behind AI queries, based on real request metadata and facility records for July 2026. For a median ChatGPT or Codex query, electricity use was 0.33 watt-hours (about 15 seconds of television), data-center water 0.002 milliliters (a sesame-seed drop), grid water 0.91 milliliters and emissions 0.15 grams of CO₂e. Averages are far higher — 2.9 Wh, 0.97 ml, 11 ml and 1.5 g — because a small share of long agentic jobs, such as Codex drug-candidate screening, dominates totals; the average electricity figure even exceeds the 90th percentile.</p>
+
+<p>OpenAI argues earlier estimates diverged because studies measured different scopes (direct versus indirect water, different grids and cooling systems). It reports a 27% fall in average electricity per query and a 49% fall in data-center water between March and July, attributed mostly to software efficiency, while acknowledging total consumption can still grow with usage.</p>
+
+<p>The limitations are substantial and disclosed: the sample covers just over a quarter of inference capacity, grid water and emissions are U.S.-only, figures exclude training, API traffic, construction and chip manufacturing, and the study says nothing about local community impacts. A single flagship model&#x27;s pretraining is separately estimated at about 2.43 watt-hours per query so far, amortizing down as it serves more requests.</p>
+
+<p>Published December 9, 2026 · OpenAI · <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank">https://openai.com/index/how-much-water-and-electricity-does-ai-use</a></p>
+
+<h3>ChatGPT Gets Earlier Interventions for Violence Fixation, Built With Moonshot</h3>
+
+<p>OpenAI detailed new ChatGPT safeguards aimed at interrupting concerning behavior before it escalates: automated in-chat warnings when a user appears fixated on violence, conversations that may be ended and made inaccessible when they raise concerns about others&#x27; safety (with crisis-support and trusted-adult referrals for teens), and 24-hour account pauses when concerning use persists across conversations. OpenAI stresses that discussing violence — news coverage, avoidance advice — is not itself grounds for intervention; the triggers are persistent patterns.</p>
+
+<p>The company estimates about 60% of accounts that its safety experts reviewed would have received one of these interventions earlier. In a rollout comparison, accounts with protections enabled sent 43% fewer messages indicating potential risk of harm to others. The interventions were developed with Moonshot, a violence-prevention organization whose AI Safety Lab convened clinicians and threat-assessment specialists to test responses against real cases.</p>
+
+<p>The timing is pointed: the announcement followed reporting on amended filings in litigation over the Tumbler Ridge mass shooting, which allege ChatGPT failed to flag the eventual shooter&#x27;s account. OpenAI says it rejected her prompts more than 1,800 times. The company frames the new measures as filling a gap between model refusals and full account deactivation.</p>
+
+<p>Published December 9, 2026 · OpenAI · <a href="https://openai.com/index/violence-interventions-in-chatgpt" target="_blank">https://openai.com/index/violence-interventions-in-chatgpt</a></p>
+
+<h3>Google Adds &quot;Minis&quot; Subagents to Its Enterprise Gemini Agent</h3>
+
+<p>Google detailed a significant revamp of its enterprise Gemini offering, headlined by &quot;Minis&quot; — colorful, blob-shaped subagents that work alongside users inside Workspace apps. Personal minis act as extensions of a user&#x27;s own Gemini agent, run under existing credentials, access only systems and data explicitly granted, and interact solely with that user; they even get their own email address and Drive account so people can collaborate with them like a colleague. Team variants act as shared coworkers for cross-system handoffs.</p>
+
+<p>The underlying Gemini agent, unveiled in October, can now work across Google platforms and third-party apps such as Slack, ground itself in company data, learn from prior work and enforce data-limit policies. A notable addition is multimodel orchestration: users can choose which model handles each step of a job, or enable automatic mode to let Gemini pick the most efficient one, with context, skills and governance controls preserved as models change. Minis give Google a consumer-friendly face for enterprise agents, echoing Meta&#x27;s Muse avatars and OpenAI&#x27;s Dots.</p>
+
+<p>Published December 9, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/" target="_blank">https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/</a></p>
+
+<h3>Hawley Introduces a Republican Data Center Moratorium Bill</h3>
+
+<p>Senator Josh Hawley (R-MO) introduced the Moratorium on AI Data Centers Act, imposing a one-year moratorium on data center construction and upgrades unless projects meet five conditions: covering all utility costs, disclosing financial incentives, offering community input, not soliciting non-disclosure agreements, and paying 150% of market value where eminent domain is used. Hawley&#x27;s office says he is the first Republican senator to back such a moratorium, framing it as consumer protection against rising household utility bills.</p>
+
+<p>The politics are striking. Polling from UMass Amherst cited by TechCrunch found just one in nine Americans support local data center construction, with Republicans opposed roughly 3-to-1 in their own communities; only one of 47 November ballot initiatives favored buildout. The bill follows California&#x27;s newly announced ASSURE Act and related state AI-safety proposals, which Anthropic CEO Dario Amodei said the company broadly welcomes, predicting serious congressional movement next month.</p>
+
+<p>A one-year national pause is unlikely to pass as written, but a Republican senator breaking with the party&#x27;s buildout consensus — alongside state-level moratoriums such as New York&#x27;s — signals that siting and ratepayer costs are becoming a bipartisan political fault line for AI infrastructure.</p>
+
+<p>Published December 9, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/" target="_blank">https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/</a></p>
+
+<h3>Hochul Uses AI to Surface 516 Regulatory Reforms Across New York Agencies</h3>
+
+<p>New York Governor Kathy Hochul announced 516 proposed regulatory changes across 42 state agencies, developed by having AI tools sift through roughly 18 million words of state statute and regulation to flag outdated or burdensome rules, which agency experts then reviewed and supplemented. Targets include physical-photo requirements for check-cashing licenses, grooming standards, in-person appeals of SUNY campus parking tickets, telegraph-based agency notifications, and fees for things like selling frozen desserts or copying telephone directories. The administration calls it the nation&#x27;s most expansive state effort to systematically review regulation.</p>
+
+<p>The transparency gap matters: officials have not said how many final recommendations originated with AI versus human experts, or how many AI suggestions were discarded. The effort is part of a &quot;Regulatory Reset&quot; Hochul announced in July and illustrates the tension facing policymakers who are simultaneously deploying AI in government and restricting it — Hochul has also signed a data center moratorium and banned AI chatbot toys for children. Additional tranches on mandated reports, boards and commissions are promised in coming months.</p>
+
+<p>Published December 9, 2026 · The Verge · <a href="https://www.theverge.com/ai-artificial-intelligence/1052708/new-york-governor-kathy-hochul-ai-reforms" target="_blank">https://www.theverge.com/ai-artificial-intelligence/1052708/new-york-governor-kathy-hochul-ai-reforms</a></p>
+
+<h3>Citadel and Ramp Data Suggest the Jevons Paradox Bet Is Weakening</h3>
+
+<p>Analysis drawing on Citadel Securities and Ramp corporate-spend data indicates that, since late July, overall enterprise token spending has been flat even as token consumption surged 89%, because the average price paid per token fell 47% amid competition. That undercuts the Jevons-paradox thesis — the idea that cheaper AI inevitably drives enough extra demand to grow revenue — which has helped justify hundreds of billions in infrastructure spending.</p>
+
+<p>Ramp&#x27;s data also shows spending maturing: a typical firm&#x27;s AI spending grows 23.6% monthly in its first year but slows to 6.8% by month 18, and nearly 70% of businesses use multiple providers within a year, with about 8% switching monthly. In November, token spend with OpenAI fell 6.2% while Anthropic&#x27;s rose 5.5%, with overall spend up just 0.6%. Open-source models account for only about 1% of spend excluding self-hosting, but Ramp&#x27;s lead economist argues they cap what incumbents can charge beyond what their share implies.</p>
+
+<p>These are directional indicators from one spend-management platform, not an industry census, but they add to a growing body of evidence that demand growth and revenue growth are decoupling — a key variable for anyone modeling AI infrastructure returns.</p>
+
+<p>Published December 9, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/" target="_blank">https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Agent interoperability standards.</strong> OpenAI, Nvidia, Microsoft and Notion have committed to &quot;Interoperable Context&quot; standards for sharing agent skills and plugins; watch whether concrete implementations land — portability of agent memory and tooling would reshape vendor lock-in in coding agents. (December 7: <a href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" target="_blank">https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect</a>)</li>
+<li><strong>Anthropic&#x27;s cryptography guardrails.</strong> Anthropic is now blocking Claude from researching ways to break current and post-quantum cryptography, admitting the policy may block legitimate math and protocol-design work. How it tunes false positives will be an early test of capability-based policy enforcement.</li>
+<li><strong>Data center politics heading into 2027.</strong> With Hawley&#x27;s moratorium bill, state-level pauses and near-universal local opposition in November ballots, siting and ratepayer costs look likely to dominate AI infrastructure policy debates next session.</li>
+</ul>
+</body></html>
