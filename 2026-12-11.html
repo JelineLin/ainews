@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-11</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-11</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Thursday&#x27;s news was dominated by three currents. First, capability research moved into scientific workflows: OpenAI showed its new GPT-6.2 &quot;Astra&quot; agent reconstructing molecular structures from cryo-EM data inside a plain Codex harness, matching expert resolutions on standard specimens without specialized tools like RELION or Coot. Second, the agent platform race intensified as Anthropic took Claude Duet out of preview in 150+ countries, adding cloud-browser autonomy and Claude Code launches from a single app. Third, efficiency-focused releases landed: Black Forest Labs published Flung 8B, a diffusion language model, while Google cut prices and error rates with two new Gemini Transcribe models. Governance and accountability themes also surfaced — a UK appeals court ruled model weights are not an infringing copy, while a 14-year Google engineer publicly resigned over the &quot;reckless pace&quot; of recursive self-improvement work.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Black Forest Labs Ships Flung 8B, a Diffusion Language Model Trained From Scratch</h3>
+
+<p>Black Forest Labs, best known for its Flux image generators, released Flung 8B, its first language model — a diffusion model that applies the &quot;start with noise, denoise step by step&quot; principle to blocks of 128 tokens rather than generating strictly left to right. Unlike most diffusion LMs, which learn by masking tokens, Flung adds continuous noise to word vectors, borrowing Flux&#x27;s approach; only Qwen3&#x27;s tokenizer is reused. It was trained from scratch on roughly one trillion tokens from open datasets. The team had to fix vector magnitude so noise actually obscures words (recognition drop-off moved from ~85% noise to ~19%), and it scores training by token probability rather than distance. With distillation and early block termination, it averages 6.5 tokens per pass at its fastest setting, and post-training cut errors on a knowledge test from 97% to 34%. The model is available to researchers on Hugging Face; the trade-off remains that diffusion models trail large autoregressive models on quality while winning on speed — a fit for coding workloads with repetitive structure.</p>
+
+<p>*Published December 10, 2026 · The Decoder · <a href="https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/" target="_blank">https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/</a>*</p>
+
+<h3>Conduct Raises $100M at $1.35B to Target What AI Coding Tools Miss</h3>
+
+<p>Conduct, a London startup founded in 2024 by three former Palantir executives, raised $100 million led by Iconiq, with Index Ventures and Creandum participating — a 4.5x jump in valuation to $1.35 billion less than six months after its $60 million Series A. CEO Jan Philipp Haas argues coding is &quot;10 to 20%&quot; of the work in changing enterprise software; the bottleneck is understanding what to change and what else will break. Conduct connects to systems such as SAP, Oracle, and Salesforce, then uses AI to analyze code, configurations, and documentation to map dependencies before a change. Demand is concentrated in ERP modernization projects that can take years and cost hundreds of millions. The platform can also generate code and tests, but positions itself against Cursor and Claude Code at the analysis and planning layer.</p>
+
+<p>*Published December 10, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/" target="_blank">https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/</a>*</p>
+
+<h3>[Follow-up] Claude Duet Goes GA: Agents Can Now Launch Claude Code Projects From the App</h3>
+
+<p>Anthropic removed the waitlist and research-preview label from Claude Duet, its work agent, making it available in more than 150 countries on iOS, Android, Mac, and the web (still unavailable in the EEA, UK, and Switzerland). Since the October announcement, Duet gained the ability to finish more steps autonomously, draw on 15,000+ Claude Marketplace integrations, and check in roughly a third less often before handling email, calendar, and documents. The operationally important change for developers: users can launch and coordinate Claude Code projects and sessions directly from Duet, with scoped permissions and a live view of the cloud browser that users can take over for logins or payments. Duet runs on Opus 5.5, shares usage limits with Claude and Claude Code, and gates risky actions like payments behind approval. The change from preview to general availability is the substantive new development here, alongside tighter Claude Code integration and the new Tasks tab.</p>
+
+<p>*Published December 10, 2026 · The Decoder · <a href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/" target="_blank">https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/</a>*</p>
+
+<h2>Other AI Developments</h2>
+
+<h3>OpenAI&#x27;s CryoAnalysisBench: GPT-6.2 Astra Rebuilds Protein Structures Without RELION or Coot</h3>
+
+<p>OpenAI introduced CryoAnalysisBench, built with Ligo Biosciences, a 100-task benchmark spanning density-map reconstruction, atomic model building, and local resolution improvement across complexes from 40 kDa to 3.4 MDa. Given raw microscope movies, GPT-6.2 Astra — running in the standard Codex harness with no internet and no cryo-EM software — wrote its own GPU-native analysis code for motion correction, particle picking, classification, and refinement, sometimes finishing in hours. On standard specimens its corrected half-map resolutions were within 0.1 Å of deposited structures (1.50 Å apoferritin, 1.76 Å β-galactosidase, 2.03 Å 20S proteasome), and on over 80% of complexes its backbone reached Cα lDDT ≥ 0.85. OpenAI concedes failures stem from early decisions that cascade, making better self-evaluation of intermediate results a key reliability gap.</p>
+
+<p>*Published December 10, 2026 · OpenAI · <a href="https://openai.com/index/reconstructing-molecular-structures-with-ai" target="_blank">https://openai.com/index/reconstructing-molecular-structures-with-ai</a>*</p>
+
+<h3>UK Court of Appeal: Model Weights Are Not an &quot;Infringing Copy&quot; in Getty v. Stability AI</h3>
+
+<p>The Court of Appeal of England and Wales unanimously dismissed Getty Images&#x27; appeal against Stability AI. Getty argued that Stable Diffusion&#x27;s weights — imported into the UK after training partly on Getty photos in the US — constituted an infringing copy under the 1988 Copyright Act. Lord Justice Arnold rejected this on two grounds: the import and distribution provisions generally cover physical objects, not electronic downloads, and something that neither is nor contains a copy of a work cannot be an infringing copy. Getty had already accepted a 2025 finding that the model contains no substantial copies. The court noted other cases could differ — e.g., weights preinstalled on a device, or models that demonstrably store works — and that UK law, unlike the EU AI Act, doesn&#x27;t require models trained abroad to follow domestic rules. A Munich court has reached a conflicting conclusion on lyrics in model parameters.</p>
+
+<p>*Published December 10, 2026 · The Decoder · <a href="https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/" target="_blank">https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/</a>*</p>
+
+<h3>Google Cuts Transcription Prices and Error Rates With Gemini Transcribe 1 and Live 1</h3>
+
+<p>Google released two speech-recognition models under a new naming scheme, replacing Gemini 3.5 Transcribe and 3.5 Transcribe Live. Gemini Transcribe Live 1, aimed at streaming voice agents and 8 kHz telephony, cut its final-transcript word error rate from 4.00% to 2.58%, delivers results 0.33 seconds after speech stops, and costs $6.40 per 1,000 minutes (29% less) — ranking third on Artificial Analysis&#x27; streaming leaderboard. Batch-oriented Gemini Transcribe 1 reduced WER by 16% to 2.18%, handles audio up to eight hours, distinguishes up to eight speakers, and costs $3.20 per 1,000 minutes (36% less), processing at 145x real time. Both support up to 1,000 custom terms. They are available in the Gemini API and AI Studio, power automatic YouTube captions for all videos, and roll out to Chrome and Google Antigravity.</p>
+
+<p>*Published December 10, 2026 · The Decoder / The Verge · <a href="https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/" target="_blank">https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/</a>*</p>
+
+<h3>Gemini in Chrome Learns to Apply Saved &quot;Skills&quot; Automatically</h3>
+
+<p>Google updated Gemini in Chrome so saved skills — reusable instructions bundled with reference files — can be applied automatically when relevant to the current page and task. Users can toggle automatic invocation per skill and still trigger any skill manually. Skills can now be created conversationally: describe the goal, and Gemini asks clarifying questions before saving; attached reference files supply context without long prompts. Google&#x27;s examples include drafting in a user&#x27;s voice from writing samples, flagging recipe conflicts with family dietary restrictions while meal-planning, and turning a set of open tabs into a structured brief from a template. The change marks a step from prompt-response chatbot toward an ambient assistant with standing preferences, though it also widens the surface where automated actions can diverge from user intent.</p>
+
+<p>*Published December 10, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/" target="_blank">https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/</a>*</p>
+
+<h3>A 14-Year Google Engineer Resigns, Alleging a &quot;Reckless Pace&quot; Toward Self-Improving AI</h3>
+
+<p>Jeff Klingner, a Google engineer of 14 years, publicly resigned citing AI safety concerns — specifically that Google is &quot;participating in the crazy race to create self-improving AIs.&quot; He said enormous resources went into AI-assisted and agentic coding tooling, with the most tokens and best models allocated to Gemini research teams, and that he saw &quot;when AI is used to improve AI, things move faster than we can handle.&quot; He also cited concerns about engineered pandemics and economic disruption, and disillusionment with an internal AI safety community he described as &quot;all talk and no action,&quot; plus Google&#x27;s 2025 AI principles dropping a prohibition on weapons AI. He framed his exit as solidarity with departed researchers including Jacob Coxon and Alex Turner, and he urged others to follow.</p>
+
+<p>*Published December 10, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/" target="_blank">https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/</a>*</p>
+
+<h3>Nvidia&#x27;s Huang Tells Lawmakers It Will Stop Selling Advanced AI Systems Outright</h3>
+
+<p>In closed-door testimony to the House Intelligence Committee, Nvidia CEO Jensen Huang said the company would stop outright sales of advanced AI systems to certain customers, instead retaining oversight of their operations — a significant shift in Nvidia&#x27;s business model following the chip-diversion scandal. Members emerged visibly upset; Republican Pat Fallon said &quot;there are days in this job where you get sick to your stomach.&quot; Nvidia also warned investors in a delayed earnings filing about potential financial fallout from government investigations and the White House&#x27;s role in reinstating Huang as CEO. The combination of export-control pressure, oversight-based selling, and leadership controversy makes Nvidia&#x27;s disclosure and customer terms a leading indicator for the whole AI infrastructure supply chain.</p>
+
+<p>*Published December 10, 2026 · Wired / The Verge · <a href="https://www.wired.com/story/jensen-huangs-classified-testimony-enrages-members-of-house-intel-committee/" target="_blank">https://www.wired.com/story/jensen-huangs-classified-testimony-enrages-members-of-house-intel-committee/</a>*</p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Diffusion LMs vs. autoregressive coding models.</strong> Flung 8B is a research release, but if multi-token-per-pass diffusion models close the quality gap, coding-agent inference economics could shift quickly; watch for independent benchmarks on real repositories.</li>
+<li><strong>Agent audit trails.</strong> With Claude Duet, Gemini&#x27;s auto-applied skills, and Codex-style agents acting on cloud computers, the next regulatory focus is likely logging and approval granularity for autonomous actions, especially payments and account access.</li>
+<li><strong>Cryo-EM agent reliability.</strong> OpenAI&#x27;s own failure analysis points to early decisions cascading through analysis — a general lesson for long-horizon scientific and coding agents, and a likely target for benchmark revisions in 2027.</li>
+</ul>
+</body></html>
