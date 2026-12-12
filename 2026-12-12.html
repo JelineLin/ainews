@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-12</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-12</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Friday&#x27;s dominant event was OpenAI&#x27;s launch of <strong>GPT-6.3 Astra</strong>, a broad flagship upgrade that makes audio and video first-class input modalities and adds a &quot;persistent mode&quot; that lets the model grind on a task for up to 24 hours. The coding story is equally substantial: Astra takes the top score on Terminal-Bench 4.1 at roughly one-ninth Anthropic&#x27;s per-task cost, while GitHub shipped programmatic tool calling that lets Copilot run generated JavaScript instead of pinging the model after every tool call. Efficiency-versus-frontier trade-offs continue to define the competitive map — OpenAI wins on price per task, Anthropic still holds the top of the intelligence index. On the safety side, Anthropic&#x27;s own economists published a model in which nearly every scenario reaches explosive capability growth by 2029, and the company pushed its automated-R&amp;D risk rating up to &quot;uncertain,&quot; delaying its next frontier pretraining to January. Elsewhere: an open base-model release for alignment research, an agent-designed neuromorphic chip, and AI-assisted intrusion campaigns against dozens of government sites.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>OpenAI Launches GPT-6.3 Astra, Topping Terminal-Bench 4.1 at a Fraction of the Cost</h3>
+
+<p>OpenAI released GPT-6.3 Astra less than a month after its predecessor, positioning it as the new frontier for coding, visual design, and professional work. On OpenAI&#x27;s own numbers it scores 67.3% on Terminal-Bench 4.1 at $4.40 per task, versus 65.8% at $49.98 for Claude Fable 5.2 and 61.2% at $5.82 for Gemini 4 Neon; on Vals AI&#x27;s Code Migration benchmark, which measures rewriting programs into another language without changing behavior, it reaches 89.6% — a new high — at $46.77 per task. OpenAI says Astra is better at inferring a team&#x27;s conventions from how similar features were built and tested, and more likely to investigate a failing test on its own rather than immediately asking a developer. Internal review of 855 website prompts found human raters preferred Astra&#x27;s frontends over GPT-6.2&#x27;s in nearly four of five comparisons.</p>
+
+<p>The headline new capability is <strong>persistent mode</strong> in Codex and the Responses API: Astra can work independently for hours or more than a day, questioning its assumptions and using lessons from each attempt. Given up to 24 hours per problem, it solved 78.5% of math research problems that were open when first posed (up from 67.3% at max effort) and scored 76.5% on KernelGen, an internal benchmark for writing correct, high-performance kernels for custom AI hardware (up from 60.8%).</p>
+
+<p>Third-party testing tempers the picture. Artificial Analysis ranks Astra second on its Intelligence Index at 64 points, one behind Claude Fable 5.2 (65), at roughly a quarter of the per-task cost and about one-sixth the output tokens. But the same evaluation found the hallucination rate rose five points to 64% — Astra knows slightly less than its predecessor but declines to answer less often, producing more confident wrong guesses. Persistent mode is also expensive, costing about three times Max effort and ~83,000 output tokens per task. API prices are unchanged at $8/$0.40/$40 per million input, cached, and output tokens, though requests beyond 272,000 input tokens trigger $16 input and $60 output rates. Astra is rolling out in ChatGPT and Codex for Plus through Enterprise and as `gpt-6.3-astra`.</p>
+
+<p>*Published December 11, 2026 · OpenAI (with analysis by The Decoder and Artificial Analysis) · <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank">https://openai.com/index/introducing-gpt-6-3-astra/</a>*</p>
+
+<h3>GitHub Adds Programmatic Tool Calling So Copilot Agents Can Write Scripts Instead of Chatting</h3>
+
+<p>GitHub put programmatic tool calling into public preview across Copilot CLI (v1.0.123+), the Copilot app (v1.7.0+), VS Code (v1.150.0+), and the Copilot SDK (v2.0.11+). Instead of returning to the model after every individual tool call, the model can write a short JavaScript program that Copilot executes through a `run_program` tool to chain dependent calls, loop over items, filter large outputs, and return only the final result. GitHub&#x27;s stated benefits are fewer model round trips, faster multi-step tasks, less context-window noise, and lower token spend on predictable workflows.</p>
+
+<p>The security design is the interesting part. Programs execute locally in a restricted JavaScript runtime built into Copilot with no direct access to the filesystem, network, or shell beyond Copilot&#x27;s existing tools, and every program and every tool call it invokes still passes through the user&#x27;s normal permission prompts, hooks, and sandbox settings. The feature is off by default during preview — enabled via `/settings programmaticToolCalling on` in the CLI, an Experimental toggle in the app, a `chat.copilot.programmaticToolCalling.enabled` setting in VS Code, or `tools.programmaticToolCalling.enabled` in the SDK. This &quot;code mode&quot; pattern is spreading because generated scripts can do orchestration arithmetic that token-by-token tool calls handle badly; it counts toward the day&#x27;s total because it changes how coding agents spend context and tokens.</p>
+
+<p>*Published December 10, 2026 · GitHub · <a href="https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/" target="_blank">https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/</a>*</p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Anthropic&#x27;s Own Model Says an AI &quot;Explosion&quot; Is the Base Case by 2029</h3>
+
+<p>Six authors — including Stanford&#x27;s Charles I. Jones and Anthropic&#x27;s Peter McCrory — published a working paper modeling whether AI is approaching recursive self-improvement, deliberately disclaiming that their views represent Anthropic. Using the Anthropic Epoch Capabilities Index (AECI), they simulate 219 paths, all consistent with observed Claude performance from Opus 3 through current internal systems. All 219 point the same direction: faster capability growth over the next two years than in 2026. In 108 scenarios where compute keeps its current importance, 44% cross 300 AECI points by end-2028 (median February 2029); in 108 where compute grows more important, 94% do (median January 2028). No scenario shows a lasting slowdown.</p>
+
+<p>The 300-point threshold is meant to be vertiginous: a model there would be as far ahead of today&#x27;s leaders as today&#x27;s leaders are ahead of GPT-2. Every five-point gain has roughly doubled the length of software task a model completes at 50% success; at 300 points that jumps from about a week of human work to more than 100,000 years — a number the authors concede is &quot;almost meaningless.&quot; Critically, a one-time freeze on compute and headcount buys only 3.4 months in explosive scenarios, because the feedback loop sustains itself. Only exponential, continuous cuts, or mandatory waiting periods before labs use new models internally, shift the timeline — and those only by months. The authors list caveats: index scores may not compose, coding gains may not transfer, and productivity or economics could stall progress.</p>
+
+<p>*Published December 10, 2026 · Anthropic (The Anthropic Institute) · <a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank">https://www.anthropic.com/research/acceleration-in-ai-capabilities</a>*</p>
+
+<h3>Anthropic Raises Automated-R&amp;D Risk to &quot;Uncertain&quot; and Delays Next Frontier Pretraining to January</h3>
+
+<p>Alongside the paper, Anthropic updated its August Risk Report. It kept catastrophic misalignment risk at &quot;low&quot; but said the risk has increased, attributing the change not to any incident but to &quot;Model 7&quot; being substantially more capable, which makes confidence in assessments inherently harder. More consequentially, the catastrophic risk from automating AI R&amp;D moved from &quot;low&quot; to <strong>&quot;uncertain&quot;</strong> — meaning the company can no longer confidently say it is low, though &quot;medium&quot; or &quot;high&quot; would overstate it. The central driver is security: no frontier developer, Anthropic included, has measures strong enough to stop the most sophisticated, well-resourced actors from stealing weights, which matters much more once models can meaningfully improve their successors.</p>
+
+<p>Anthropic says it has not fully automated AI R&amp;D, but has seen cases where a model develops an improvement end-to-end well enough to use in production. As mitigation it has delayed pretraining of its next frontier model until January while hardening weight security and alignment quality, with further delay possible; smaller-scale R&amp;D, experimental pretraining runs, and post-training continue. It also described restricted compute clusters that make weights harder to steal, expanded pre-pretraining and pre-deployment risk assessments, and an experimental 14-day waiting period before using new frontier models for capabilities research. The combination — a public scenario analysis, a higher internal risk rating, and a production delay — is the most concrete recent example of a lab voluntarily slowing itself.</p>
+
+<p>*Published December 10, 2026 · Anthropic · <a href="https://www.anthropic.com/news/risk-report-updates" target="_blank">https://www.anthropic.com/news/risk-report-updates</a>*</p>
+
+<h3>Thinking Machines Opens Inkling 2 Mini Base Weights for Alignment and Character Research</h3>
+
+<p>Thinking Machines Lab released Inkling 2 Mini Base, the pretraining-phase checkpoint from which Inkling 2 Mini was post-trained, with open weights on Hugging Face under an <strong>Apache 2.0</strong> license and availability on its Tinker fine-tuning service. The model shares Inkling 2 Mini&#x27;s 26.4B-parameter looped mixture-of-experts architecture, with 3.4B active parameters per token and 5.4B total across three passes. After initial pretraining, two-thirds of the experts were pruned and the lost capacity recovered by distilling from a larger internal base model; Inkling 2 Mini Base is the checkpoint at the end of that healing phase, so its token distribution partly reflects the teacher rather than pretraining data alone.</p>
+
+<p>The rationale is methodological. Fine-tuning from a post-trained checkpoint inherits the assistant persona and response format baked in by the developer, which gets in the way of building deliberately non-assistant personas or studying what post-training actually does. A base model just continues text: asked &quot;What is the capital of France?&quot; it may emit a multiple-choice worksheet, a Q&amp;A page, or a list of countries rather than &quot;Paris.&quot; Thinking Machines points to custom characters, midtraining and SFT recipe research, RL algorithm comparisons, and &quot;looming&quot; branching generation that needs output distributions not narrowed by RL. It is meant for fine-tuning and research, not chat.</p>
+
+<p>*Published December 11, 2026 · Thinking Machines Lab · <a href="https://thinkingmachines.ai/news/inkling-2-mini-base/" target="_blank">https://thinkingmachines.ai/news/inkling-2-mini-base/</a>*</p>
+
+<h3>AI Agents Design a Complete Neuromorphic Chip in Under Three Hours per Re-run</h3>
+
+<p>Researchers at Eindhoven University of Technology and its Eindhoven AI Systems Institute designed a full brain-inspired chip with AI agents assisting at every step — from the code describing the chip&#x27;s logic to final manufacturability checks — running open-weight models entirely inside the university&#x27;s own Spike-1 supercomputer so sensitive design data never leaves the campus. The result: after a modification, the entire design can be re-run and verified in under three hours, a task a human specialist would typically need months to complete. TU/e says it is among the first universities to deploy such models on its own cluster.</p>
+
+<p>The chip is a RISC-V system-on-chip (RV32I core) paired with an asynchronous 64×64×64 spiking neural network accelerator, aimed at always-on AI near sensors — audio, event-based vision, biomedical signals — where spike-driven computation is more energy-efficient than clocked designs. Neuromorphic chips are notoriously hard to verify and only a small circle of specialists can build one. The agents help most with high-volume tedium: searching long simulation logs for the single point where a circuit hangs, or trying many candidate fixes in parallel. They do not yet design better chips than experts, and a human makes every critical decision, says associate professor Federico Corradi, who calls whether and when agents outperform experts &quot;an open question.&quot; The design has passed all pre-fabrication checks; fabrication is planned for early 2027.</p>
+
+<p>*Published December 10, 2026 · Eindhoven University of Technology · <a href="https://www.tue.nl/en/news-and-events/news-overview/10-12-2026-tue-designs-a-complete-brain-inspired-chip-with-ai-agents-on-its-own-supercomputer" target="_blank">https://www.tue.nl/en/news-and-events/news-overview/10-12-2026-tue-designs-a-complete-brain-inspired-chip-with-ai-agents-on-its-own-supercomputer</a>*</p>
+
+<h3>Chinese-Speaking Hackers Used an AI Toolset to Breach 80+ US Government Sites in Hours</h3>
+
+<p>UK cyber firm Infrawatch reported that Chinese-speaking hackers used an AI toolset called <strong>Artex</strong> to compromise more than 80 US government websites within hours this week: seven federal agencies (three with national-security responsibilities), multiple federal courts, 10 state agencies, and 45 municipal bodies, with failed attempts against numerous military servers. The same tool is suspected in the recent breach of an unclassified system used by the CIA and the Office of the Director of National Intelligence. Attackers planted web shells for persistent access and created backup paths in case they lost a foothold. Infrawatch shared findings with CISA; CNN could not determine whether deeper network access was obtained, or whether these intrusions relate to the unrelated cyber incidents that forced states to take unemployment systems offline.</p>
+
+<p>Infrawatch CEO Lloyd Davies called it &quot;one of the fastest and most widespread intrusions I&#x27;ve seen in my career,&quot; arguing that work which once took a skilled team days or weeks now takes a single actor hours. The report lands amid a month of AI-enabled hacking that has left incident responders turning away work for lack of staff, and after a string of outages at the FAA, banks, and the NSA that in some cases followed patching of AI-discovered vulnerabilities. It also arrives while the administration lacks Senate-confirmed leaders for the White House national cyber director and CISA; both nominees cleared committee Friday with uncertain confirmation paths.</p>
+
+<p>*Published December 11, 2026 · CNN (citing Infrawatch) · <a href="https://www.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites" target="_blank">https://www.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites</a>*</p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Persistent mode&#x27;s economics and reliability.</strong> Twenty-four-hour agent runs change what &quot;one task&quot; means for pricing, rate limits, and evaluation. Watch whether competing labs ship equivalent long-horizon modes, and whether the higher hallucination rate Artificial Analysis measured for Astra worsens when the model is left alone for hours.</li>
+<li><strong>Whether Anthropic&#x27;s January pretraining delay holds.</strong> The company tied the pause to weight-security hardening and alignment quality; a second delay would be the clearest signal that frontier labs are genuinely pacing rather than narrating. Watch also for other labs publishing automated-R&amp;D risk ratings under the same &quot;uncertain&quot; framing.</li>
+<li><strong>Open base models as an alignment research substrate.</strong> Inkling 2 Mini Base is a small but real test of whether the community can study post-training, persona formation, and RL effects from a clean checkpoint — and whether Apache-2.0 base weights become a standard offering rather than a one-off.</li>
+</ul>
+</body></html>
