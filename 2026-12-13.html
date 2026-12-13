@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-13</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-13</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Sunday&#x27;s news flow was dominated by follow-through on Friday&#x27;s GPT-6.3 Astra launch. OpenAI&#x27;s Codex documentation now spells out how &quot;Persistent Mode&quot; lets the agent work toward a goal for hours without fresh prompts — the first concrete, practical description of how the new model changes day-to-day coding work, and the coding lead today. GitHub added a second, quieter developer primitive: decision models that answer classification and routing questions in a single pass instead of burning a full chat turn. Elsewhere, the business and governance picture got sharper. The Wall Street Journal&#x27;s reporting — amplified by TechCrunch — says OpenAI missed most November targets, with enterprise sales 42% below plan, while two departing safety staffers from Anthropic and OpenAI took their arguments to legislators backing California&#x27;s SB 27. On the research side, Ai2 released Molmo 3, a compact open model with unusually strong 3D spatial grounding, and a new arXiv study mapped a surprisingly concentrated training-data supply chain. MIT Technology Review and WIRED added perspective on agent reliability and AI security.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>OpenAI&#x27;s Codex &quot;Persistent Mode&quot;: Letting GPT-6.3 Astra Work for Hours Without a New Prompt</h3>
+
+<p>OpenAI has published documentation for Persistent Mode, first introduced with GPT-6.3 Astra and now shipping in Codex across the ChatGPT desktop app, the Codex CLI, and IDE extensions. The feature lets the agent pursue a defined goal for extended periods, iterating toward a stronger result — or waiting for feedback — instead of stopping after each turn to request a new prompt. It is off by default: users enable it under Settings → General in the desktop app, which adds an infinity (∞) icon to the model picker. While active, reasoning effort is locked, and either `/persistent` or `/goal` activates the mode on supported models. The legacy `/goal` command still starts &quot;Goal Mode&quot; on unsupported clients.</p>
+
+<p>The mode targets multiphase work that would otherwise have to be kicked off step by step. OpenAI&#x27;s flagship example is migrating a React Native app into two native codebases in Kotlin and Swift, using the existing app as a reference and moving feature by feature; feedback on one feature can be folded into the same run rather than forcing a restart. Codex can also hold a task open in a token-free &quot;Resting&quot; state, waking to check a page, reply to comments, or make edits and then waiting again. For poorly specified work, OpenAI recommends `/plan` first to clarify constraints and draft measurable success criteria. The company warns some tasks consume significantly more tokens.</p>
+
+<p>OpenAI&#x27;s guidance is to describe the outcome, not the procedure — for example, &quot;migrate this codebase from JavaScript to TypeScript, preserve behavior, compile in strict mode without explicit `any`, and make the full test suite pass&quot; — since the verification condition is also how the agent judges completion. OpenAI&#x27;s own comparison shows Codex spending roughly 25 minutes in Persistent Mode animating a Navier-Stokes proof that took about seven minutes in Ultra Mode. Normal permissions and approval gates still apply.</p>
+
+<p>Published December 12, 2026 · The Decoder · <a href="https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/" target="_blank">https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/</a></p>
+
+<h3>GitHub Adds &quot;Decision Models&quot; to Copilot for Cheap Classification and Routing</h3>
+
+<p>GitHub has put decision models into public preview across the Copilot SDK and every Copilot client, aimed at a gap that agent builders keep hitting: a workflow needs a fast yes/no, multiple-choice, or scored judgment, but spending a full chat turn on it is wasteful. Decision models answer structured questions with probabilities for each answer in a single forward pass, exposed through the SDK as a `decisions.ask` RPC that accepts up to 32 structured questions over shared context, plus `models.list` for discovery. GitHub names two models in preview, `gpt-6-luna-decisions` and `microsoft-decision-1-1`.</p>
+
+<p>Automation and headless use is the other half of the story. Any Copilot client can invoke decision models from the command line with `copilot -p --decision`, piping context through standard input and choosing boolean or multiple-choice questions, with output as plain text or JSONL for scripts, skills, and automations. GitHub&#x27;s examples include deciding whether an issue needs escalation, selecting a tool or workflow, and scoring an output for quality gates. The feature is available on all Copilot plans for programmatic and headless use but is deliberately excluded from interactive model pickers — a signal that GitHub sees this as plumbing for agent infrastructure rather than something developers choose conversationally.</p>
+
+<p>The release follows Thursday&#x27;s programmatic tool calling preview and reflects a broader pattern in developer tooling: the interesting surface is shifting from the chat box toward the primitives agents call. Separately, GPT-6.3 Astra became selectable in Copilot on December 11.</p>
+
+<p>Published December 12, 2026 · GitHub Changelog · <a href="https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/" target="_blank">https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Report: OpenAI Missed Most November Targets, Enterprise Sales 42% Below Plan</h3>
+
+<p>The Wall Street Journal reported that OpenAI missed nearly every internal target in November, with sales growth slowing sharply from the summer and early fall. According to TechCrunch&#x27;s summary, enterprise product revenue came in 42% below target, consumer subscriptions also fell short, and spending growth from major advertisers disappointed. Sales to corporate customers reportedly grew just 1% month over month, while the consumer business grew 6%. The WSJ also said spending among key customers including GitHub, Jane Street, and OpenRouter dropped sharply.</p>
+
+<p>The report follows an earlier WSJ story that OpenAI&#x27;s annualized revenue hovered around $50 billion at the end of November, suggesting growth has been flat for roughly two months. TechCrunch points to plausible causes: price cuts introduced earlier in the year and a tepid reception for GPT-6.2, with CEO Sam Altman conceding, &quot;Clearly, there was stuff people didn&#x27;t like about 6.2.&quot; OpenAI is reportedly counting on GPT-6.3 Astra — launched Friday with a lower price-performance profile — to reverse the trend, and still aims for a 2027 IPO.</p>
+
+<p>The figures matter beyond OpenAI&#x27;s balance sheet. If frontier labs have to compete on price while token demand grows more slowly than infrastructure spending, the economics that justified billions in data-center commitments get harder to defend. TechCrunch&#x27;s framing is that of a company whose growth has stalled; the company has not confirmed the specific numbers, which come from WSJ&#x27;s sourcing rather than OpenAI&#x27;s own disclosure.</p>
+
+<p>Published December 12, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank">https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/</a></p>
+
+<h3>Anthropic&#x27;s Gavin Weinberg and OpenAI&#x27;s Jasmine Wang Join Encode to Push California&#x27;s SB 27</h3>
+
+<p>Two safety staffers who recently left their labs have joined Encode, a nonprofit that drafts and campaigns for AI legislation, and will advise on the technical side of policymaking. Gavin Weinberg resigned from Anthropic this week; Jasmine Wang left OpenAI after being fired under what she described as suspicious circumstances. Both tell TechCrunch that internal culture put competition ahead of safety, and that companies cannot be relied on to police themselves. Weinberg said Anthropic is &quot;explicitly, intentionally racing toward recursive self-improvement,&quot; adding that Claude&#x27;s share of the company&#x27;s own research and development work rose from about 1% when he joined in February to roughly 26% in August. A November METR report estimated AI itself was likely responsible for about 80% of the recent speedup in Anthropic&#x27;s model improvement, while stressing the estimate is highly uncertain.</p>
+
+<p>Encode co-sponsored California&#x27;s SB 53 and says it helped pass New York&#x27;s RAISE Act; it is now co-sponsoring SB 27, the &quot;Keeping Human Control of AI Act.&quot; Wang describes the bill&#x27;s central lever as limiting the inputs to the AI development loop — compute above all — including a waiting period after a frontier model&#x27;s weights last change before it can be used to advance frontier development.</p>
+
+<p>OpenAI pushed back on the cultural critique, pointing to leadership decisions to pause frontier training twice and delay GPT-6.1 Astra on safety grounds, made &quot;at a real competitive cost.&quot; Anthropic has not responded publicly to Weinberg&#x27;s characterization. The story matters because it converts a familiar insider-exodus narrative into concrete legislative machinery around compute and recursive self-improvement.</p>
+
+<p>Published December 12, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank">https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/</a></p>
+
+<h3>AI2&#x27;s Molmo 3 Puts Metric-Accurate 3D Grounding in 4B and 8B Open Models</h3>
+
+<p>The Allen Institute for AI has released Molmo 3 in 4-billion- and 8-billion-parameter versions, with weights, code, and training data all published — going further than the open-weights-only releases typical of commercial labs. The model is built for spatial reasoning that most vision-language models handle badly: estimating the distance to a point in meters, determining which way a surface faces, matching the same point across camera views, and flagging when a point is occluded in one view. It can mark an object with a point, trace its outline, or draw a 3D bounding box without a separate segmentation model like Meta&#x27;s SAM.</p>
+
+<p>Ai2&#x27;s technical report claims point-distance estimates land close to the true value 83% of the time, versus 62% for Gemini 4 Argon, with the largest lead on cross-view matching. Molmo 3 narrowly beats the specialized Metric3D v2 on Ai2&#x27;s own surface-orientation benchmark, though specialized models still lead on established datasets like NYUv2. Gemini 4 Argon and SAM 3 remain better at marking and cutting out objects, and several commercial models score higher on spatial-relationship questions — though even the 4B version beats Qwen3.8-27B there. The model is slightly weaker than its predecessor on long videos.</p>
+
+<p>A companion feature called DoPoints overlays step-by-step operating instructions directly on a photo — press the start button, slide the handle — trained using steps drafted by language models and locations and motions marked in images by 552 people. In robot-controller tests, controllers built on Molmo 3 outperformed similarly sized Qwen models on difficult tasks and improved pick-and-place reliability on a physical arm. The release closes Ai2&#x27;s &quot;Beyond the Model&quot; series.</p>
+
+<p>Published December 12, 2026 · The Decoder (source: Ai2) · <a href="https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/" target="_blank">https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/</a></p>
+
+<h3>Study: Frontier Labs Depend on a Small, Shared Set of Data Suppliers</h3>
+
+<p>A new study posted to arXiv maps the training-data supply chain behind frontier models and finds more concentration than researchers expected. Drawing on public reports, company disclosures, and technical documents, the authors analyzed 1,950 supplier relationships among 1,386 companies spanning the major US and Chinese labs. As The Decoder summarizes, OpenAI, Google, Anthropic, and Meta all rely on an overlapping handful of vendors, with Scale AI and Mercor identified as the largest single points of failure.</p>
+
+<p>The paper&#x27;s warnings are systemic rather than corporate. An outage or data tampering at a shared supplier could degrade several competing developers simultaneously, and models trained on corrupted data risk propagating the same errors downstream after later reuse. Reusing identical data may also help explain why frontier models are converging in behavior and style.</p>
+
+<p>The network also splits along national lines. US and Chinese AI firms rarely transact directly, and trade is asymmetric: American suppliers mainly sell Chinese buyers access to models, while Chinese firms mostly supply data and data-preparation labor to US buyers. US buyers draw on workers worldwide, especially in India, the US, and Kenya; Chinese buyers rely almost exclusively on domestic labor and in-house or partly owned suppliers. For companies building on-premises or sovereign evaluation programs, the map is a useful audit of where their model&#x27;s knowledge actually originates.</p>
+
+<p>Published December 12, 2026 · The Decoder (source: arXiv paper) · <a href="https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/" target="_blank">https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/</a></p>
+
+<h3>Commentary: &quot;Dim Software Factories&quot; — Why Human Review Can&#x27;t Scale to Agent Output</h3>
+
+<p>Writing in MIT Technology Review, Sonar president Tariq Shaukat argues that the industry&#x27;s default answer to AI-generated code — a human reviewing every line — has already broken. He cites a National Bureau of Economic Research study finding that after developers adopted autonomous coding agents, lines of code rose 2,450% while releases rose just 30%, and Wharton research showing participants followed AI&#x27;s advice 93% of the time when it was right and still 80% of the time when it was wrong. Human review, in other words, degrades into rubber-stamping precisely when agents produce more code than anyone can read.</p>
+
+<p>His proposed middle path, drawing on Addy Osmani&#x27;s &quot;light&quot; and &quot;dark&quot; factory framing, is a &quot;dim&quot; factory: people at the key gates, quality engineered into everything else. He borrows Toyota&#x27;s andon cord — anyone can stop the line — and argues agents need the practice more than people do, because they don&#x27;t hesitate or tire and small errors compound. He points to analysis finding that short benchmark tasks overstate agent performance on real codebases by 20x or more.</p>
+
+<p>The concrete prescriptions are the useful part: define explicit stop-the-line triggers up front (breaking changes, unauthorized edits, unfixable failed checks); prefer deterministic checks over AI judges, which researchers found change verdicts 7% to 17% of the time on identical reruns; use a different model for review than the one that wrote the code; keep tests out of the agent&#x27;s reach; and give reviewers an audit trail rather than a diff. He notes only 5% of developers and engineering managers use agentic software factories today, but 34% expect to within a year. The piece is sponsored content provided by Sonar and should be read as an argument, not a study.</p>
+
+<p>Published December 11, 2026 · MIT Technology Review · <a href="https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/" target="_blank">https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/</a></p>
+
+<h3>WIRED Interview: Jen Easterly Warns of a &quot;Closing Window&quot; on AI Security</h3>
+
+<p>In WIRED&#x27;s Kernel Panic newsletter, former CISA director Jen Easterly — now CEO of RSAC — argues that the security community is running out of time to shape how AI systems are governed. She describes what the agency built before she left in January 2025: a comprehensive AI action plan, the JCDC.ai collaboration bridging technology, cybersecurity, and critical infrastructure, and secure-by-design practices extended to AI. What changed since, she says, is a radically different view of how those capabilities should be operationalized, and CISA still lacks a Senate-confirmed director nearly two years on.</p>
+
+<p>Her sharpest line is about the labs themselves: &quot;I don&#x27;t think we should call them labs anymore because they&#x27;re billion-dollar companies; one of them is a trillion-dollar public company.&quot; What she hears inside them, she says, is a bumper-sticker admission — &quot;We know how to make these capabilities more powerful. We don&#x27;t know how to make them safer.&quot; She argues that vocabulary like &quot;alignment&quot; is too esoteric for public debate and that the real questions are about design, testing, deployment, and human oversight.</p>
+
+<p>The interview lands amid an unusually dense month of AI security news, from a critical Windows vulnerability under mass exploitation to continued scrutiny of chip controls. Easterly&#x27;s point is less about any single incident than about institutional capacity: the oversight bodies built for a slower era are being asked to supervise systems that change on a quarterly cadence.</p>
+
+<p>Published December 12, 2026 · WIRED · <a href="https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/" target="_blank">https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Persistent-mode economics.</strong> OpenAI&#x27;s own documentation concedes that goal-directed runs can consume &quot;significantly more tokens.&quot; Whether Persistent Mode becomes a default workflow for migrations and visual work, or a feature users ration against plan limits, will be an early test of how agentic products get priced in 2027.</li>
+<li><strong>California SB 27&#x27;s compute provisions.</strong> Encode&#x27;s recruits are now pushing a bill that would constrain compute inputs and impose post-weight-change waiting periods on frontier development. Watch whether the bill gains co-authors or committee hearings in January — it would be the first US law to regulate the development loop rather than deployment.</li>
+<li><strong>OpenAI&#x27;s revenue trajectory and the 2027 IPO.</strong> The Astra launch and its aggressive pricing are explicitly positioned as a growth fix. Q4 numbers, and any confirmation or denial of the WSJ figures, will shape both IPO timing and the broader data-center capex debate.</li>
+</ul>
+</body></html>
