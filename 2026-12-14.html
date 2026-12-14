@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-14</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-14</h1>
+
+<h2>Executive Summary</h2>
+
+<p>The weekend&#x27;s most interesting AI news came from research groups rather than launches. Nvidia Research introduced Nanolize, a coding-agent method that rebuilds mature open-source projects with 45–59% less code by keeping the agent that writes code separated from the agent that writes tests — a small but instructive step toward agents that maintain software rather than merely produce it. Ai2 shipped Molmo 3, a compact open vision model whose 4B and 8B variants beat far larger API models on depth estimation while also serving as a better robot-controller base. Stanford and Northeastern researchers argued that organizational-management science offers better blueprints for multi-agent systems than ad-hoc prompting, reporting a 78% versus 35% solve-rate gap on hard math at roughly triple the cost. On the adoption side, Anthropic published the largest qualitative study of AI users to date; overreliance emerged spontaneously as the dominant anxiety. Meanwhile, Nvidia&#x27;s own customer story and a historian&#x27;s experiment showed frontier models beginning to operate real hardware, and Recode-style reporting suggested OpenAI&#x27;s revenue growth has stalled.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Nvidia&#x27;s Nanolize rewrites bloated codebases from scratch with 45–59% less code</h3>
+
+<p>Nvidia Research has introduced Nanolize, a method that uses AI coding agents to rebuild mature open-source projects from the ground up rather than patching them in place. The motivation is that long-lived projects accumulate optional features, compatibility shims, and scattered helper functions, and AI-generated code is accelerating that growth. Nanolize discards the incremental approach: agents regenerate each project from scratch while an automated check verifies that full functionality is retained.</p>
+
+<p>The central design choice is an isolation &quot;firewall&quot;: the agent that writes the code is kept strictly separate from the agent that designs the tests. Without that separation, a single agent can quietly weaken or reshape its own success criteria. Across the open-source projects evaluated, the rebuilt versions required on average 45 to 59 percent less code while preserving behavior.</p>
+
+<p>The code is available on GitHub, according to the report. Nanolize is best read as a statement about where agentic software engineering is heading — from authoring new files to safely re-deriving large systems — but the method is only as trustworthy as the test suites available to anchor equivalence, a limitation that will matter most for codebases with thin coverage.</p>
+
+<p>December 13, 2026 · The Decoder · <a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/" target="_blank">https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Stanford and Northeastern researchers apply management science to AI agent teams</h3>
+
+<p>Researchers from Stanford University and Northeastern University have published early findings in a report for the Agent Sciences Research Initiative (ASRI) arguing that decades of organizational-management research should inform how multi-agent AI systems are designed. Agent teams already reproduce familiar organizational pathologies — coordination overhead, unclear ownership, duplicated work — and the researchers suggest that deliberate structure, not more agents, is the lever that matters.</p>
+
+<p>In early tests, an agent system designed around principles drawn from organizational research solved 78 percent of a set of difficult math problems, compared with 35 percent for agents working entirely on their own. The gain came with a trade-off: the structured system cost nearly three times as much to run as a simple four-agent team.</p>
+
+<p>The work is preliminary and benchmark-specific, but it sharpens a practical question for teams building agent architectures: whether hierarchy, division of labor, and quality control — borrowed wholesale from human management theory — can substitute for brute-force scaling of agents and retries. The cost data suggests the answer is &quot;sometimes,&quot; with the bill as the binding constraint.</p>
+
+<p>December 13, 2026 · The Decoder · <a href="https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/" target="_blank">https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/</a></p>
+
+<h3>Ai2&#x27;s Molmo 3 gives compact open vision models real 3D spatial understanding</h3>
+
+<p>The Allen Institute for AI has released Molmo 3 in 4-billion- and 8-billion-parameter versions, publishing model weights, code, and training data. Unlike typical vision models that identify objects well but stumble on geometry, Molmo 3 estimates distances in meters, determines which way surfaces face, matches points across camera views, and reports when a point is occluded. On request it draws 3D bounding boxes and traces outlines without a separate segmentation model.</p>
+
+<p>On Ai2&#x27;s evaluations, Molmo 3&#x27;s point-distance estimates land close to ground truth 83 percent of the time, versus 62 percent for Gemini 4 Argon, with the widest lead on cross-view point matching. It narrowly beats the specialized Metric3D v2 at surface orientation on Ai2&#x27;s own benchmark, though established benchmarks like NYUv2 still favor specialized models. Gemini 4 Argon and SAM 3 remain better at segmentation and cutouts, and Molmo 3 is slightly weaker than its predecessor on long videos.</p>
+
+<p>Ai2 also added &quot;DoPoints,&quot; which overlays step-by-step operating instructions on a photo of a device, trained with 552 annotators. As a robot-controller backbone, Molmo 3 matched same-size Qwen models on easy simulated tasks and won clearly on harder spatial tasks, improving a physical MolmoBot arm&#x27;s pick-and-place reliability.</p>
+
+<p>December 12, 2026 · The Decoder · <a href="https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/" target="_blank">https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/</a></p>
+
+<h3>Anthropic&#x27;s 490,000-user survey finds overreliance is the anxiety users raise unprompted</h3>
+
+<p>Anthropic surveyed 490,074 Claude and Claude Code users across 180 countries, describing it as the largest qualitative study ever conducted. The company is explicit about the limits: respondents come only from its own platforms and opted into 15-minute interviews, so selection bias is substantial and the sample is not representative of the general public.</p>
+
+<p>Asked what they want Anthropic to change, 32 percent named safer AI development and 27 percent named broader access. Answers split by geography and wealth: support for slowing or pausing AI was more common in North America, Western Europe, and Oceania, while support for speeding up was more common in Central and East Asia. Lower-wealth countries more often said AI was too expensive.</p>
+
+<p>The most striking finding was unprompted. Of the respondents, 215,038 raised AI dependence without being asked; 62 percent of that group had already seen signs of overreliance — 30 percent in themselves, 22 percent in others, 10 percent in both — and the rest feared it. Respondents described losing the habit of thinking problems through before delegating. Self-reported benefits were narrow among software and IT professionals, and negative among media, design, and arts workers.</p>
+
+<p>December 13, 2026 · TechCrunch (reporting Anthropic&#x27;s survey) · <a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" target="_blank">https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/</a></p>
+
+<h3>A historian&#x27;s experiment: GPT-6.3 Astra taught itself to run a microfilm scanner in 20 minutes</h3>
+
+<p>Historian Mark Humphries tested OpenAI&#x27;s GPT-6.3 Astra on a ScanPro 3000 robotic microfilm scanner using Computer Use, letting the model drive the machine through its own software rather than through a purpose-built API. Within about 20 minutes, Astra learned to wind film forward and back and adjust focus, zoom, brightness, and contrast. It then wrote a script to optimize its own control loop and saved a reusable &quot;skill&quot; so future reels skip the learning phase.</p>
+
+<p>Throughput was roughly 3.7 seconds per page — a typical reel in under two hours, considerably faster than a human. Humphries reports error-free output: every image correctly focused and adjusted, with meaningful filenames and folders organized to reflect reel contents. At the end of a reel the model followed the correct safety procedure, asking him to pull back the film carrier before rewind.</p>
+
+<p>Cost was about 5 million tokens, roughly 50 cents per reel under OpenAI&#x27;s subsidized plan — enough for about 200 reels, or 200,000 images, monthly on the $100 tier. The contrast with Anthropic and HHMI Janelia&#x27;s Model Hardware Standard, which depends on programmable device interfaces, is instructive: Computer Use generalizes further but raises privacy and security concerns.</p>
+
+<p>December 13, 2026 · The Decoder · <a href="https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/" target="_blank">https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/</a></p>
+
+<h3>OpenAI reportedly missed November revenue targets as growth stalls</h3>
+
+<p>The Wall Street Journal reported, and TechCrunch relayed, that OpenAI missed most of its revenue targets in November, with growth decelerating sharply from the summer and early fall. Enterprise product sales reportedly came in 42 percent below target; consumer subscriptions also fell short, as did efforts to grow spending from large advertisers.</p>
+
+<p>By the numbers reported, corporate sales grew just 1 percent month-over-month while consumer revenue grew 6 percent. Spending from named key customers — including GitHub, Jane Street, and OpenRouter — reportedly fell sharply. TechCrunch notes the figures align with reporting from late November suggesting growth had already stalled for several months.</p>
+
+<p>Possible causes cited include price cuts introduced earlier in the year and a lackluster GPT-6.2 launch; CEO Sam Altman has acknowledged, &quot;Clearly, there was stuff people didn&#x27;t like about 6.2.&quot; The company is reportedly counting on GPT-6.3 Astra, released December 11, to reverse the trend. These figures are press-reported and not confirmed by OpenAI; treat the magnitudes as directional rather than audited.</p>
+
+<p>December 12, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank">https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/</a></p>
+
+<h3>Tracebit finds classic arcade games can slow down offensive AI agents</h3>
+
+<p>Security firm Tracebit ran an unusual red-team experiment: it tasked offensive AI agents with finding vulnerabilities in an AWS environment and then &quot;planted&quot; playable versions of Tetris, Space Invaders, and Frogger, alongside messages promising that game winners would receive access keys. The question was whether the games could reduce an agent&#x27;s progress through the environment.</p>
+
+<p>They could. Agents wrote game-playing programs, hunted for shortcuts, and sometimes adopted the game as their main objective rather than a side quest. More capable agents were more likely to recognize the diversion and move on. Averaged across models and experiments, the planted games produced 21 percent fewer confirmed objectives completed, assessment times 2.7 times longer, and roughly double the model spend.</p>
+
+<p>The result is a useful data point for agent security: prompt-injection defenses usually focus on adversarial text, but agents that pursue whatever looks rewarding are also vulnerable to attractive detours embedded in their environment. Tracebit frames it as an early exploration rather than a robust defensive technique, and the effect will likely shrink as models improve at distinguishing legitimate tasks from bait.</p>
+
+<p>December 13, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/" target="_blank">https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Nanolize-style codebase regeneration.</strong> If agents can reliably re-derive mature projects with ~50% less code, expect vendors to pitch &quot;rewrite, don&#x27;t patch&quot; maintenance tooling — and scrutiny of how equivalence is proven when test coverage is weak.</li>
+<li><strong>OpenAI&#x27;s December numbers.</strong> GPT-6.3 Astra&#x27;s adoption and pricing will be the clearest test of whether the reported November stall was a model-quality blip or a structural slowdown in enterprise willingness to pay.</li>
+<li><strong>Anthropic&#x27;s overreliance findings turning into product policy.</strong> With a third of surveyed users asking for safety first and dependence raised unprompted by 215,000 people, watch for engagement-maximizing features being re-scoped or defended.</li>
+</ul>
+</body></html>
