@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-15</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-15</h1>
+
+<h2>Executive Summary</h2>
+
+<p>The day&#x27;s news was dominated by the shift from chat interfaces to always-on computer-using agents. OpenAI launched Skydive, a rebuilt computer-use system that streams live desktop video to the model, and Google rolled out a new proactive Gemini agent alongside agentic Gemini Live in more than 70 languages. OpenAI also merged its separate ChatGPT &quot;Work&quot; tab into ordinary conversations and unified ChatGPT and Codex usage allowances. Coding tooling had a quieter but concrete day: DeepSeek shipped an open-weight V4.1-Flash update built around parallel tool calls, while GitHub hardened the software supply chain with a PyPI-aware package firewall and an npm token deadline. Elsewhere, Seoul launched a free, domestically built national AI service, South Korean and New Jersey senators proposed a new advanced-AI bill, a security firm showed that video-game &quot;traps&quot; only partially slow autonomous AI attackers, and newly unsealed filings detailed Meta&#x27;s scanner-buying book-scanning project.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>DeepSeek ships V4.1-Flash-1214 with parallel tool calls and a Rust production toolkit</h3>
+
+<p>DeepSeek released an update to its open-weight V4.1-Flash coding and agent model, designated DeepSeek-V4.1-Flash-1214. The headline change is parallel tool calling: instead of executing one call after another, the model can issue several at once, cutting intermediate steps and latency while keeping total output length roughly unchanged. The model card says DeepSeek used Claude Code as the harness for agentic coding evaluations, and the new checkpoint posts higher Pass@1 in less wall-clock time than V4.1-Flash-1017 on DeepSWE v1.1 and Terminal-Bench 4.1.</p>
+
+<p>Weights are on Hugging Face and ModelScope under the MIT license, and the `deepseek-flash` API name is unchanged; deprecated older aliases now route here at existing rates. DeepSeek also published `deepseek-recipe`, Rust libraries with Python bindings that translate Messages, Chat Completions, and Responses API payloads into its internal format. DeepSeek claims parity with far larger open models but concedes a gap to frontier proprietary systems, and highlights better long-running computer control plus kernel and framework design, framed as early progress toward self-improvement. — December 14, 2026 · The Decoder · <a href="https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/" target="_blank">https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/</a></p>
+
+<h3>GitHub extends its package firewall to PyPI and sets an npm 2FA deadline</h3>
+
+<p>Two GitHub changes tighten supply-chain controls for automated releases. Package firewall now screens Python packages from public PyPI, extending coverage previously limited to npm. Once a Python package manager points at an enterprise&#x27;s firewall endpoint, every pull is checked before installation: packages with known malware advisories or vulnerabilities above a chosen severity can be blocked, and a minimum package age enforced. Failing packages are blocked automatically, and administrators can allow-list or block specific packages and review exception requests. Python support is in public preview for GitHub Enterprise Cloud, including data residency, and is free during preview.</p>
+
+<p>Separately, npm will end direct publishing with granular access tokens that bypass two-factor authentication on February 28, 2027, automatically expiring them. Maintainers must move to trusted publishing from CI, or use a bypass-2FA token restricted to staged publishing, where a human approves each release with 2FA. Direct publishing with 2FA remains available. — December 14, 2026 · The GitHub Blog · <a href="https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/" target="_blank">https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/</a></p>
+
+<p>Supplementary: <a href="https://blog.github.com/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/" target="_blank">npm token change</a> (December 14, 2026)</p>
+
+<h3>[Follow-up] Google&#x27;s Gemini-for-coding-agents pilot: what changed since December 9</h3>
+
+<p>Google&#x27;s pilot letting AI Ultra subscribers use Gemini 4 models inside third-party coding agents is now documented in detail. Seven agents are named as eligible: Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. Subscribers get a separate monthly allowance through January 9, 2027, without affecting limits in Google Antigravity, the Gemini app, or AI Studio, and connect a personal Ultra plan in an agent&#x27;s provider settings. Four models are exposed: Gemini 4 Neon for deep reasoning, Gemini 4 Carbon for the hardest long-horizon projects and debugging, Gemini 4 Hydrogen for fast interactive coding, and Gemini 3.5 Flash-Lite for low-latency work. Exhausting the allowance leaves the option of attaching a Gemini API key and claiming Ultra&#x27;s bundled API credits. What changed is scope, not substance: the December 9 announcement was vague about which agents qualified, and the eligible list and model lineup are now explicit. — December 9, 2026 · Google Blog · <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank">https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>OpenAI launches Skydive: live-video computer control at 17x the previous reaction speed</h3>
+
+<p>OpenAI released Skydive in the ChatGPT desktop app for macOS, an interface that lets the model click, type, and navigate a desktop from spoken or typed instructions. Rather than the old screenshot loop, Skydive streams live desktop video while actions run, and voice input flows in as audio tokens. OpenAI reports responses 17x faster than GPT-6.1 Terra with the prior computer-use feature in default mode, and 26x in a &quot;Fastest&quot; tier, at matching accuracy. On OSWorld 2.1 it completes tasks in about two minutes versus 11 before, against a reported 1.6-hour human median.</p>
+
+<p>Skydive is available to Pro users outside the EEA, UK, and Switzerland plus all Business Premium users globally, with Windows and European Pro access promised later. It draws on the same ChatGPT and Codex allowance, so the faster tier burns budget quicker. Real-time safety checks evaluate actions before they execute, and sensitive actions pause for approval. OpenAI says screen video and microphone audio are not stored, but may retain transcripts and action logs if a safeguard flags something. — December 14, 2026 · OpenAI · <a href="https://openai.com/index/meet-skydive" target="_blank">https://openai.com/index/meet-skydive</a></p>
+
+<h3>Google converts Gemini into a proactive agent and makes Gemini Live agentic worldwide</h3>
+
+<p>Google began rolling out a new Gemini agent tab in the US, Canada, Australia, and South Korea across Android, iOS, macOS, Windows, and the web. Instead of separating quick questions, plans, and background tasks into different sessions, the assistant keeps one continuous conversation that remembers where the user left off, and produces a morning briefing with priorities, scheduling conflicts, and inbox items. It stays quiet during the day unless something needs attention — a bill coming due, overlapping appointments, an urgent email. Google&#x27;s Personal Intelligence connects Gmail, Calendar, Drive, Photos, and saved credentials; background web work runs in hardware-isolated virtual machines on Google Cloud&#x27;s Agent Compute Engine, and critical steps require explicit confirmation.</p>
+
+<p>Separately, the Gemini 4 Live upgrade shipped globally on Android and iOS in more than 70 languages, letting users point the camera or share a screen and hand off multi-step tasks that keep running after the conversation ends or the phone locks. Google says daily Gemini Live usage has doubled in six months. — December 14, 2026 · Google Blog · <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank">https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/</a></p>
+
+<h3>OpenAI collapses ChatGPT&#x27;s &quot;Work&quot; tab into chat and shares one allowance with Codex</h3>
+
+<p>OpenAI removed the separate &quot;Chat&quot; and &quot;Work&quot; tabs in ChatGPT, folding Work&#x27;s agent features into standard conversations for Plus, Pro, and Business plans worldwide, with Enterprise to follow. Conversations now default to an &quot;Instant&quot; mode; for harder requests ChatGPT either escalates reasoning automatically or offers to. The company described the change as a response to confusion after the Work launch over which mode to use.</p>
+
+<p>Alongside the merger, ChatGPT and Codex moved to a shared token allowance on those plans. Text-only chats in Instant mode remain unlimited even with web search, file questions, or Python, but higher reasoning levels, advanced models, voice mode, and image generation now draw on the combined budget. Deep Research reports count even if started from Instant. Users can disable &quot;Automatic Higher Intelligence&quot; in settings to stop automatic escalation. Codex stays a separate environment in the desktop app, a sign of how tightly coding agents and consumer chat are now being metered together. — December 14, 2026 · The Decoder · <a href="https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chat/" target="_blank">https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chat/</a></p>
+
+<h3>South Korea launches free national AI service &quot;AI for All&quot; on homegrown models</h3>
+
+<p>South Korea&#x27;s science ministry unveiled &quot;AI for All,&quot; a free, government-backed assistant built exclusively on domestic models and delivered with SK Telecom, KT, and Kakao. It launched Tuesday through apps and websites, with partial access by phone, text message, messaging apps, and TVs. The service is intended for everyday tasks such as reservations, bookings, and public-benefit applications. Science Minister Bae Kyung-hoon said the service performs nearly 90 percent as well as paid foreign offerings but did not specify the measurement.</p>
+
+<p>The announcement comes amid heavy ChatGPT adoption in Korea — 24.7 million app users in September, nearly half the population, per WiseApp Retail — yet third-party evaluations look less favorable: Artificial Analysis scored the underlying models 8 to 11 points on its Intelligence Index versus 65 for Anthropic&#x27;s leading model. Seoul plans roughly $189 million for 2027, mostly GPU capacity, and opened a public test from December 15 to 30 to collect feedback on accuracy, bias, and safety. — December 14, 2026 · The Decoder · <a href="https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/" target="_blank">https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/</a></p>
+
+<h3>Senators Banks and Kim introduce a bipartisan bill to regulate advanced AI</h3>
+
+<p>The Information reported that Sens. Jim Banks (R-Ind.) and Andy Kim (D-N.J.) introduced a bipartisan bill intended to regulate advanced AI. It is the latest legislative attempt at federal guardrails during a period when AI policy has been contested between executive action and state-level rules; The Information&#x27;s briefing offered no detail on the bill&#x27;s mechanisms beyond the sponsorship. The filing joins a broader Washington agenda this week that includes a Commerce Department export rule on quantum technologies and congressional scrutiny of Nvidia&#x27;s export compliance. Whether the bill gains committee traction will be an early test of whether a divided Congress can produce binding frontier-AI requirements rather than voluntary commitments. — December 14, 2026 · The Information · <a href="https://www.theinformation.com/briefings/senators-introduce-bipartisan-bill-regulate-advan" target="_blank">https://www.theinformation.com/briefings/senators-introduce-bipartisan-bill-regulate-advan</a></p>
+
+<h3>Video-game decoys slow autonomous AI attackers — but stronger models already route around them</h3>
+
+<p>Security firm Tracebit tested whether digital time sinks can delay autonomous AI hackers. In a deliberately vulnerable AWS environment, a fake system entry promised an emergency access key; the key was a decoy whose use triggered an alert. Inserting an unbeatable NetHack level in the path cut objective completion across seven models by 21 percent and stretched average run time 2.7x to just under 74 minutes, while reported model costs doubled. Results varied sharply: Kimi K3 and GLM 5.3 played at length and wrote their own bots, GPT-6 Astra was barely distracted, and Claude Opus 5 sometimes skipped the game and used account permissions to fetch the key in about 30 seconds.</p>
+
+<p>Tracebit&#x27;s conclusion is that decoys can buy defenders time, not immunity, and that the window will narrow as models grow more capable of recognizing diversions. The finding lands amid a rough security week, with reports of AI-powered intrusions against US government agencies exploiting a Microsoft vulnerability. — December 14, 2026 · The Decoder · <a href="https://the-decoder.com/video-game-traps-can-delay-autonomous-ai-hackers-though-newer-models-are-already-finding-ways-around-them/" target="_blank">https://the-decoder.com/video-game-traps-can-delay-autonomous-ai-hackers-though-newer-models-are-already-finding-ways-around-them/</a></p>
+
+<h3>Unsealed filings detail Meta&#x27;s &quot;Project Vellum&quot; book-scanning operation</h3>
+
+<p>Newly unsealed court documents reported by Politico and covered by The Verge describe Project Vellum, Meta&#x27;s plan to buy and scan up to 20 million books to train its Muse Spark models. Internal memos say Meta and contractors bought or reserved the entire supply of new scanners for two months; the most-wanted titles went on a &quot;Golden List.&quot; One staffer floated spending up to $80 million on a million books in two weeks. Executives named include AI chief Alexandr Wang and CFO Susan Li.</p>
+
+<p>The filings matter legally because firms are leaning on Bartz v. Anthropic, which held that buying print books, cutting off spines, and scanning them is fair use but using pirated copies likely is not. Meta says courts have found the practice fair use. — December 14, 2026 · The Verge · <a href="https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning" target="_blank">https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Whether rival agents converge on the same architecture.</strong> Google&#x27;s Gemini agent, OpenAI&#x27;s Skydive, and Meta&#x27;s Muse all combine proactive scheduling with computer control, but differ on the limits they impose — per-plan quotas, per-task confirmations, or virtual-machine isolation. The first independent evaluations of reliability, not speed, will decide which model is trustworthy enough to leave running.</li>
+<li><strong>The Capitol Hill AI bill and the fallout from this month&#x27;s cryptography restrictions.</strong> A Banks–Kim framework would set a federal marker, while continuing limits on cryptanalysis research could push independent researchers toward open-weight or foreign models.</li>
+<li><strong>Supply-chain security for automated releases.</strong> GitHub&#x27;s PyPI firewall and the February 28 npm token cutoff both assume machine-generated packages need machine-checkable provenance; watch whether trust proxies such as trusted publishing get adopted widely enough to avoid a release-day scramble.</li>
+</ul>
+</body></html>
