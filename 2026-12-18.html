@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-18</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-18</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Thursday was the day AI outgrew the chat box. Anthropic gave Claude&#x27;s voice mode the ability to run tasks while you keep talking, and Meta pushed its Muse speech-to-speech model into its developer API — two days after OpenAI&#x27;s Skydive — confirming that voice is the new battleground for consumer and enterprise assistants. Open weights got a European answer: Mistral shipped two models via Hugging Face and API, presenting them as an alternative to Chinese open models on cost, efficiency and provenance. On the coding side, OpenCode rebuilt its desktop app on a Rust runtime it calls Rune, dropping Electron for a claimed 100x speedup and much smaller installs. Research news came from Anthropic&#x27;s biology push, which released hundreds of AI-generated &quot;Claude Conjectures&quot; plus up to $100 million in grants. Washington supplied scrutiny: Commerce Secretary Howard Lutnick floated &quot;bricking&quot; smuggled GPUs and sparred with senators over Nvidia, while Amazon and Microsoft added their names to the White House voluntary AI safety accord.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>OpenCode 2.6.0 ditches Electron for a Rust runtime, claiming 100x faster launch</h3>
+
+<p>OpenCode released version 2.6.0 of its coding agent, replacing the Electron shell behind its desktop app and embedded web UI with &quot;Rune,&quot; a Rust-based runtime. The changelog claims up to 100x faster startup, resident memory as low as roughly 40 MB on the CPU and 90 MB on the GPU in Windows Task Manager, and installers up to 40% smaller — while shipping the same app in the browser. Existing v2.5.1 installs migrate automatically.</p>
+
+<p>The release is heavy on breaking changes. GUI plugins now target an experimental &quot;Psychoscript&quot; plugin runtime (imports move from `@opencode/plugin/gui*` to `@opencode/plugin/gui-experimental/*`), the beta desktop channel is retired, and the embedded web UI now requires browsers with WebAssembly JSPI (Chrome/Edge 137+, Firefox 153+, Safari 27+) plus cookie-free session pairing. Agent-facing additions include subagent nesting raised from one level to two by default, a new automations workbench with in-place edits, auto-compaction thresholds matched to Anthropic&#x27;s and Codex&#x27;s defaults, and sandboxed tab muting in the built-in browser.</p>
+
+<p>17 Dec 2026 · OpenCode · <a href="https://opencode.ai/changelog/v2.6.0" target="_blank">https://opencode.ai/changelog/v2.6.0</a></p>
+
+<h3>[Follow-up] GitHub explains how Copilot Fusion routes a request — and confirms experimental local-model routing</h3>
+
+<p>Three days after GitHub published energy figures for Copilot Fusion, an FAQ from the 15 December &quot;Copilot Day&quot; livestream adds detail on routing and cost. Fusion inspects each request for reasoning, code generation, debugging or tool use, selects the cheapest approach that meets the quality bar for the chosen effort level, and checks each model&#x27;s health before dispatching across one of three execution patterns. It draws only from models a plan includes and an organization allows, with no surcharge for Fusion itself — billing at each called model&#x27;s standard rate, and High/Max efforts potentially calling several models per task. Enterprise admins can set Fusion as the default and block individual models; a 30% discount runs through 31 December.</p>
+
+<p>The notable new item: in public preview, the Standard effort level can route to MAI Code 1.1 Flash on Windows, or to Qwen3.8 Flash Next via a provider such as Ollama in Copilot CLI — an optional, experimental path with local models. GitHub also answered questions on Copilot code review tuning, automations and cloud sandboxes.</p>
+
+<p>17 Dec 2026 · GitHub Blog · <a href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/" target="_blank">https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/</a></p>
+
+<h3>Lovable takes vibe-coding to native iOS and Android, including App Store submission</h3>
+
+<p>Lovable announced that users can build and launch native iOS and Android apps, not just web apps, across all subscription plans. The prompt-based experience now spans app and backend generation, account setup, on-device testing through Expo and React Native, and the App Store and Play submission process — signing certificates, store listings, privacy disclosures and reviewer test accounts — with Lovable flagging store requirements in advance. Reviewer feedback can be pasted back in for automatic fixes. Building a mobile app costs the same credits as web work; through the end of the year a first mobile app is free up to 20 credits, once per account.</p>
+
+<p>The move puts Lovable closer to Replit (native mobile since January) and mobile-focused Rork, and the company notes rival Anything shut its AI app builder this month after clashes with Apple. Lovable&#x27;s own team has already published several such apps to the stores.</p>
+
+<p>17 Dec 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/" target="_blank">https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Mistral ships open-weight Mistral 5 Flash and Nano, positioning them against Chinese rivals</h3>
+
+<p>Mistral released two open-weight models, Mistral 5 Flash and Mistral 5 Nano, four months after Mistral Flash 4 — reporting 422B and 95B parameters respectively, with 1M-token context on Flash, tool use and image input. Per TechCrunch&#x27;s interview, VP of Science Pierre Stock says Flash 5 matches DeepSeek&#x27;s V4.1 Flash while sitting seven times smaller than Moonshot&#x27;s Kimi K3.1, and Nano (roughly a tenth of frontier scale) now swaps thinking for high-frequency token work such as document analysis. Artificial Analysis&#x27;s evaluation, cited in coverage, ranks Flash above Amazon&#x27;s Ergo on its intelligence index; Nano can run on a single H100, Flash on eight H100s or two B200s.</p>
+
+<p>Both models were pre-trained from scratch with Nvidia, with emphasis on attention mechanisms for long, agentic sequences. Stock&#x27;s pitch is provenance: European training and post-training, traceable data lineage, and local deployment for IP-sensitive customers — arguing open source is not automatically safe.</p>
+
+<p>17 Dec 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank">https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/</a></p>
+
+<h3>Anthropic opens &quot;Claude Conjectures,&quot; hundreds of AI-generated biology leads, with up to $100M in grants</h3>
+
+<p>Anthropic&#x27;s molecular biology team, working with teams of Claude agents for two months, published &quot;Claude Conjectures&quot;: a curated open catalog of several hundred plausible-but-untested claims about genomes and proteins, each with its evidence and suggested follow-up experiments. It is accompanied by a grant program of up to $100 million for scientists to test them, plus a technical paper reporting preliminary lab support for four, including a new family of RNA-guided DNA-cutting enzymes named FRIDGE and possible &quot;self-splicing&quot; proteins.</p>
+
+<p>The agents searched public genomics and structural databases, ran custom analyses using Anthropic&#x27;s mgdb database (now a public Claude connector) and practiced &quot;genome gazing&quot; on raw DNA stretches up to 64,000 letters. One claim: some codes read eight DNA letters as a single amino acid. Anthropic also open-sourced VIA-align, a protein-structure comparison tool Claude helped design. Some conjectures will prove false; Anthropic says experiments will decide.</p>
+
+<p>17 Dec 2026 · Anthropic · <a href="https://www.anthropic.com/conjectures" target="_blank">https://www.anthropic.com/conjectures</a></p>
+
+<h3>Claude&#x27;s voice mode can now run tasks, and &quot;Quick Write&quot; dictates into any app</h3>
+
+<p>Anthropic expanded voice in Claude: users can ask it to build a presentation, write a document or update a spreadsheet, and keep talking while it works. &quot;Quick Write,&quot; in beta, lets users dictate into almost any app or website on a computer by clicking a field and holding a keyboard shortcut. Voice mode now converses in 50 languages (up from 15), dictation supports 60, and Live Translate lets two people converse through the phone on iOS and Android in beta.</p>
+
+<p>Anthropic says Claude takes no screenshots for Quick Write and asks permission before reading screen text; no audio is stored and data is not used for training. Dictation reaches Free, Pro, Max and Ultra plans, while voice-triggered tasks require Pro, Max, Ultra or Team. The update lands two days after OpenAI&#x27;s Skydive computer-use voice feature.</p>
+
+<p>17 Dec 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/" target="_blank">https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/</a></p>
+
+<h3>Lutnick says Commerce will require chips to &quot;brick&quot; if smuggled to China</h3>
+
+<p>Testifying before the Senate Banking Committee for three hours about how Nvidia&#x27;s restricted AI chips reached China, Commerce Secretary Howard Lutnick said his department is drafting a rule requiring chipmakers to embed location-tracking software so export-restricted parts disable themselves if they enter China. &quot;That&#x27;s a rule we&#x27;re working on. I think you&#x27;ll see that over the next month,&quot; he said, later naming Nvidia as a company that should implement it.</p>
+
+<p>The proposal goes beyond Nvidia&#x27;s existing Fleet Intelligence software, which cloud providers use to track hardware location and which Nvidia said last month it would require of non-US neoclouds. Reviewers note verification is far from automatic bricking, false positives could be costly, and Intel and AMD have not discussed comparable tooling. Separately, the committee&#x27;s chair and ranking member asked Nvidia&#x27;s chairman and its national security committee to testify publicly in January, with subpoenas threatened.</p>
+
+<p>17 Dec 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank">https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/</a></p>
+
+<h3>Amazon and Microsoft join the White House voluntary AI safety accord</h3>
+
+<p>Amazon and Microsoft became signatories to the White House &quot;Super Intelligence&quot; accord, a voluntary safety pact opened in September by six companies: Google, Anthropic, Meta, OpenAI and Nvidia, plus SpaceX&#x27;s AI unit. Trump announced the additions on Truth Social; Microsoft President Brad Smith confirmed the company&#x27;s addition, and Amazon&#x27;s global affairs chief David Zapolsky cited the accord&#x27;s internal controls and independent assessment as building on existing practice.</p>
+
+<p>The original six agreed on 3 December to stand up internal safety teams, hire outside auditors and publish implementation plans by 31 December, with minimum internal control standards by 31 January 2027. Trump&#x27;s post did not say whether the new signatories would follow that timetable. The news landed as Microsoft, in a 8 December blog post, called for federal AI safety legislation in the first half of 2027.</p>
+
+<p>17 Dec 2026 · CNBC · <a href="https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html" target="_blank">https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Chip-bricking rule text.</strong> Lutnick promised a Commerce rule within a month requiring hardware kill switches for export-restricted chips. Whether it specifies verification, false-positive handling and carve-outs — and whether Intel, AMD and Nvidia push back — will determine whether this becomes real policy or a negotiating signal.</li>
+<li><strong>Whether Mercor&#x27;s paused customers return.</strong> The data-labeling startup says most projects paused after its late-November security incident will resume this week; Google&#x27;s and Anthropic&#x27;s decisions will show how much of the frontier-lab supply chain depends on a single vendor.</li>
+<li><strong>Voice-agent price floors.</strong> Meta is marketing Muse Realtime Voice on cost and benchmarks against Gemini 4 Live and GPT-Live-1, while Anthropic ships task-running voice mode to paid tiers. Expect the per-minute economics of speech-to-speech, not model quality, to be the next disclosure fight.</li>
+</ul>
+</body></html>
