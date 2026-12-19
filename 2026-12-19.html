@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-19</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-19</h1>
+
+<h2>Executive Summary</h2>
+
+<p>A Friday of model releases and research disclosures, heavy on efficiency and process rather than frontier scale. Google shipped Gemini Helium, a mid-tier model tuned for high-volume agentic work, and GitHub made it available in Copilot the same day: higher scores than Hydrogen at lower latency and roughly 40% fewer output tokens, with coding costs down 20–30%. OpenAI released GPT-Live-1.2, extending full-duplex audio to live video, plus a candid internal study of how often its own researchers can actually verify what Codex did. Anthropic published &quot;Claude Conjectures,&quot; a catalog of hundreds of AI-generated biology leads backed by up to $100 million in grants; its scientists&#x27; own agents found them, and now humans must test them. Newsweek filed a proposed class action against OpenAI, and OpenAI detailed the compiler behind ChatGPT&#x27;s new interactive answer format, which it describes as its largest response-stack change.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Google ships Gemini Helium, a speed-and-token-efficiency model aimed at agentic coding — now live in GitHub Copilot</h3>
+
+<p>Google introduced Gemini Helium as a model built for high-volume, multi-step work rather than top-end reasoning. At its default thinking setting it matches Gemini Hydrogen&#x27;s top intelligence score while using more than 40% fewer output tokens, the company says; on its internal live coding tests it cuts estimated costs 20–30% at medium thinking and completes coding turns up to twice as fast at xhigh, with 40% fewer developer cancellations or reverts. It scores 55 on the updated Artificial Analysis Intelligence Index v5.1 at xhigh (Hydrogen previously scored 50), 52.0% on Zapier&#x27;s AutomationBench v1.5, and beats Hydrogen on Arena&#x27;s Agent Arena Index (1,284 vs 1,265) in 43% less median time at 17% lower median cost per task. Pricing is $1.50 per million input tokens and $7.50 per million output, with a 1M-token context window and a reintroduced &quot;minimal&quot; thinking level for latency-sensitive routing. GitHub added it to Copilot (app, CLI, VS Code) the same day, billed at provider list pricing under usage-based billing for Pro and enterprise tiers. Published December 18, 2026 — Google blog and GitHub Changelog.</p>
+
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/</a></p>
+<p><a href="https://github.blog/changelog/2026-12-18-gemini-helium-in-github-copilot/" target="_blank">https://github.blog/changelog/2026-12-18-gemini-helium-in-github-copilot/</a></p>
+
+<h3>OpenAI measures how much human oversight of agent-driven research actually happens — and how little researchers can confirm</h3>
+
+<p>OpenAI published an internal study asking whether people can keep track of the design decisions its agents make. Applying a prompted classifier to 150,000 internal context windows from April 1 to November 30, it found the number of research-design decisions Codex made rose 16× between April and November, against an 8× rise in traffic, and that 20% of conversations among research staff contained at least one such decision. More troubling: when researchers were quizzed on decisions they had personally rated most important, they correctly identified what their agent had done only 51% of the time, against a 33% random baseline. Recent hires also answered fewer questions about how internal systems work than longer-tenured staff. OpenAI frames this as a loss-of-control risk that grows as agents are trusted to run experiments and argues agents themselves can help with oversight by gathering information while humans retain accountability. Published December 18, 2026 — OpenAI.</p>
+
+<p><a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank">https://openai.com/index/human-oversight-of-ai-research/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Anthropic opens &quot;Claude Conjectures&quot;: hundreds of AI-generated biology leads, with up to $100M in grants for whoever tests them</h3>
+
+<p>Anthropic published Claude Conjectures, an open catalog of several hundred candidate discoveries produced over two months by teams of Claude agents scanning public genomics and protein-structure data for &quot;anything that looks novel, unusual, or unprecedented.&quot; The catalog spans bacteria, archaea, viruses, fungi, plants and animals, and includes leads on a shark odorant receptor (touching the long-standing question of why sharks smell so well), a DNA-reading scheme that appears to read eight letter-blocks at a time instead of three, and possible new RNA-guided DNA-cutting enzymes. Anthropic is offering up to $100 million in grants — up to $120,000 cash plus $100,000 in Claude credits per conjecture, one award each — for scientists who will test them. The company is deliberately calling them conjectures rather than hypotheses: each is supported by strong evidence but unconfirmed, has been refined by its own scientists, and some &quot;will undoubtedly prove false&quot; or may already be known. It says its own lab already has preliminary evidence for four. Published December 17, 2026 — Anthropic.</p>
+
+<p><a href="https://www.anthropic.com/conjectures" target="_blank">https://www.anthropic.com/conjectures</a></p>
+
+<h3>OpenAI puts full-duplex video into GPT-Live-1.2, defaulting it across ChatGPT and the API</h3>
+
+<p>OpenAI released GPT-Live-1.2, its voice model, now able to listen, speak and see simultaneously through native full-duplex video. In a conversation, the model continuously processes speech and camera frames or a shared phone screen, stays live while deciding when to speak or hand harder reasoning to a frontier model, and handles noisy environments with speaker separation and turn detection. It replaces the previous voice model by default for Plus, Pro, Business and Enterprise on iOS and Android, powers voice in Codex and calls with OpenAI&#x27;s &quot;dot&quot; device, and is available in the API with full-duplex video; the cheaper GPT-Live-1.2 &quot;Quip&quot; variant becomes the default for Free and Go subscribers. OpenAI also added 15 new voices in English (UK, India, Australia, Ireland), Egyptian Arabic, Mandarin, Spanish and Turkish, and 10 new API voices for a total of 40. The company says it scored higher than or tied every compared model on at least four of five video and four of five voice benchmarks. Published December 18, 2026 — OpenAI.</p>
+
+<p><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank">https://openai.com/index/introducing-gpt-live-1-2/</a></p>
+
+<h3>Newsweek files proposed class action over ChatGPT training data, seeking $150,000 per work</h3>
+
+<p>Newsweek filed a proposed class action in federal court in Manhattan on Thursday alleging OpenAI used its work without consent to train ChatGPT. As reported by TheWrap and covered by The Verge, the suit seeks up to $150,000 in statutory damages per infringed work and the destruction of any models and training datasets that included the material. Newsweek is framing the case on behalf of publishers and describing an &quot;existential threat&quot; to the news industry. Statutory damages of up to $150,000 per work are the ceiling available for willful infringement under the US Copyright Act, and per-work claiming in a class action can produce exposure that dwarfs the underlying licensing revenue at issue. The filing joins a crowded docket of publisher suits against model developers and comes as courts continue to press the fair-use question. Published December 18, 2026 — The Verge.</p>
+
+<p><a href="https://www.theverge.com/ai-artificial-intelligence/1058971/newsweek-is-suing-openai-for-alleged-copyright-infringement" target="_blank">https://www.theverge.com/ai-artificial-intelligence/1058971/newsweek-is-suing-openai-for-alleged-copyright-infringement</a></p>
+
+<h3>OpenAI explains &quot;Intelligent UI,&quot; the compiler that replaces Markdown with generated interfaces</h3>
+
+<p>OpenAI published an engineering account of Intelligent UI, the system that lets ChatGPT answer with an interface built for the specific question rather than formatted text. The post traces the tradeoffs the team hit: Markdown is cheap, token-efficient and well represented in pretraining, but limited to text; inline HTML is more expressive but slow to generate and, on mobile, forced into WebViews that sometimes crashed the app when several were open; prebuilt answer cards rendered well but could not handle small variations in a user&#x27;s ask. The new format required a server-side compiler that turns the model&#x27;s answer into a program, a client runtime that manages execution and state, and platform-native renderers that adapt the same answer to each screen. OpenAI says the changes amount to some of the largest updates to its response stack, and that a richer format can be useful to a user while still partially streamed. Published December 18, 2026 — OpenAI.</p>
+
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui/" target="_blank">https://openai.com/index/how-we-built-intelligent-ui/</a></p>
+
+<h3>Anthropic says agents found tens of thousands of leads; the real test is whether labs&#x27; evidence holds up</h3>
+
+<p>Anthropic&#x27;s life-sciences build-out is notable less for any single claim than for its structure: its molecular biology team ran thousands of Claude agents, some coordinating and others briefly brought in as specialists, with only high-level guidance. Agents critiqued each other&#x27;s leads, checked novelty against the literature with citations, and attempted to reproduce analyses; results went into a catalog and a monitored forum. The team also released an algorithm Claude co-developed that matches the accuracy of slow protein-shape comparison tools at near the speed of fast ones, plus a public version of its protein/DNA database. As The Verge notes, this follows a year in which OpenAI and Anthropic have published extensive claims in mathematics, sometimes sloppily; validation in biology costs money and lab time that pure math does not, and asking outside scientists to design those experiments is a deliberate hedge. CEO Dario Amodei called the project itself &quot;an experiment.&quot; Published December 17–18, 2026 — The Verge.</p>
+
+<p><a href="https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses" target="_blank">https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Anthropic&#x27;s grants and the first falsifications.</strong> The Claude Conjectures program has money attached and a public catalog; watch whether outside labs can reproduce the four claims Anthropic says it already has preliminary evidence for, and how quickly the weaker ones get openly corrected.</li>
+<li><strong>Agent oversight metrics.</strong> OpenAI&#x27;s 51%-correct quiz is an unusually concrete number for a widely stated risk. Expect competitors to publish similar internal measurements — or to explain why they aren&#x27;t.</li>
+<li><strong>Low-cost model tiering.</strong> Helium&#x27;s pricing and token-efficiency claims at $1.50/$7.50 per million tokens pressure the mid-tier, and its same-day availability in Copilot shows how short the lag from model launch to coding-assistant integration has become.</li>
+</ul>
+
+<p>*Note: the three-day deduplication window was checked against the supplied reference; related items that were already covered (Gemini 4 Hydrogen, Copilot Fusion, Lovable&#x27;s native mobile apps, OpenCode 2.6.0, the OpenAI cyber/weird-machine research, Anthropic&#x27;s economic index) were excluded or only referenced where a substantive new development occurred.*</p>
+</body></html>
