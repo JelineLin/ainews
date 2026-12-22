@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-22</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-22</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Monday, December 21 was the busiest front-page day of the quarter, and one theme ran through nearly every item: the frontier is arriving faster than the safeguards meant to contain it. OpenAI launched Voyager, a partner program that gives selected companies early access to unreleased capabilities, starting with GPT-Ada a model it used to design a 64-bit RISC-V CPU core and rewrite GPU kernels. Anthropic shipped Opus 5.6 and Sonnet 5.6 while publicly reporting that it had held a new frontier model back for 14 days to slow AI self-improvement. OpenAI countered with GPT-6.2 Cyber and fewer refusals for defenders, even as Satya Nadella accused labs of profiting from the vulnerability crisis they created. Meanwhile, a second DeepMind researcher resigned over pace, Google apologized for a deleted Cloud post about AI search, and Earendil open-sourced an agentic operating system for coding agents.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Anthropic ships Opus 5.6 and Sonnet 5.6, with a new &quot;3D build&quot; artifact for CAD work</h3>
+
+<p>Anthropic updated its Claude Opus and Sonnet lines to version 5.6, roughly three months after the 5.5 releases, emphasizing coding, analysis and visual work at unchanged prices. Sonnet 5.6 becomes the default model on the Free plan, and both models are available now.</p>
+
+<p>Anthropic&#x27;s headline coding claims are concrete. On an internal Q&amp;A benchmark, Opus 5.6 solved 217 of 220 tasks versus 192 for Opus 5.5; on a materials-science benchmark it scored 46 at medium effort against 33, at about two-thirds the cost per task. In IDE-based agent testing, Opus 5.6 correctly ignored file changes in excluded monorepo directories by using the IntelliJ file index, a case where Opus 5.5 fell back on Bazel&#x27;s exclusion list and failed. Sonnet 5.6 pulls more tools into context and costs about 10% more at default effort in Claude Code, though it still beats Sonnet 5.5 at low effort.</p>
+
+<p>The new artifact is a &quot;3D build,&quot; letting Claude generate an editable 3D model that can be shared or exported to standalone CAD software. Anthropic says stronger vision and spatial reasoning drive it, and Unity used a prerelease Opus 5.6 to model its Montreal office from multiple data sources. Safeguards were tightened for biology, cybersecurity, cryptography and LLM pretraining research, with most flagged requests redirected to earlier models.</p>
+
+<p>Published 2026-12-21 by Anthropic — <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</a></p>
+
+<h3>Earendil ships Pi Roam, an open source agentic OS, with $25M in seed funding</h3>
+
+<p>Earendil, the Vienna-based company behind the open source Pi coding harness, released Pi Roam, a platform that lets multiple users build, share and run AI agents, and announced a $25 million seed round led by USV, Accel and Balderton.</p>
+
+<p>Pi was created by Mario Zechner as a deliberately minimal but highly customizable alternative to Claude Code and ChatGPT Codex; his new company grew out of it in April 2026. TechCrunch reports that Pi powers OpenClaw (whose creator, Peter Steinberger, is now an angel investor), is used by DeepSeek, Cloudflare, Vercel and Hugging Face, and has been integrated by Microsoft, Salesforce, Nvidia and Adobe. Earendil says its long-horizon agent product is downloaded 2.4 million times a week, and that an independent comparison found Claude Code cost twice as much as Pi for identical coding tasks with the same model.</p>
+
+<p>Pi Roam adds cooperative, remote access for long-running agents. Co-founder Armin Ronacher describes it as an agentic operating system where launched software can reprogram itself securely, with per-user roles and permissions. Internal uses include issue-triage bots, a shared live glyph editor and a FPS game teammates patched mid-session by prompting. Earendil now sells paid inference and infrastructure as Radius.</p>
+
+<p>Published 2026-12-21 by TechCrunch — <a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/" target="_blank">https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/</a></p>
+
+<h3>OpenAI opens Voyager, giving partners GPT-Ada for chip design and agentic kernel work</h3>
+
+<p>OpenAI launched Voyager, a program giving chosen companies and research institutions access to unreleased capabilities and collaborative development. The first model offered is GPT-Ada, which OpenAI says has already been transformative internally.</p>
+
+<p>The most striking result: GPT-Ada designed a high-performance 64-bit out-of-order RISC-V CPU core from a written specification, writing the RTL itself. At maximum reasoning effort, 90% of its designs met all three criteria — correct RV64GC execution, area limits and outperforming a reference core on held-out workloads — averaging an estimated 5.0× the reference throughput versus 2.1× for GPT-6.3 Astra and 1.6× for GPT-6.2 Astra. On SemiAnalysis&#x27;s chip-design benchmark it scored 37.1 in persistent mode, more than double Claude Fable 5.2&#x27;s 15.6.</p>
+
+<p>GPT-Ada also rewrote GPU kernels: OpenAI says agent teams raised GPT-6.3 Astra throughput in Codex by more than 30% at comparable latency, and that SemiAnalysis-validated benchmarks on Kimi K3.1-Pro suggest it could cut a $100 million hardware bill to as little as $28 million at the same traffic. OpenAI claims a single engineer built a JavaScript engine in two days that is now used internally, and cites partners including AMD and Epic Games.</p>
+
+<p>Published 2026-12-21 by OpenAI — <a href="https://openai.com/index/voyager/" target="_blank">https://openai.com/index/voyager/</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Anthropic reports a 14-day &quot;speed limit&quot; on a frontier model, cutting capabilities research to 0.3%</h3>
+
+<p>Anthropic published results from its first waiting-period pilot, designed to hold back recursive self-improvement. The company says it paused capabilities research on an internal model it calls Model 8, even though early evals showed it only &quot;slightly better&quot; at ML research and &quot;substantially better&quot; at writing kernels.</p>
+
+<p>Using an agent to classify a random sample of transcripts and research jobs, Anthropic estimates 0.3% of Model 8 usage, measured by compute (95% CI 0.1%–1.1%), went to paused capabilities work, compared with 12% (95% CI 11%–14%) in the first 14 days of Model 7&#x27;s use — roughly a 98% reduction. The policy delayed optimizations for compute efficiency, kernel work, RL environment and dataset construction, while permitting math, science, code review, product work and safety research.</p>
+
+<p>The company concedes implementation was messy. Some staff moved agents to Model 8 and accidentally carried capabilities work with them; others were uncertain whether a training-environment simulator was permitted. A rule to keep allowed research results out of training was lifted afterward because result provenance could not be tracked reliably. Anthropic calls the pilot a proof of concept and says it reinforces its belief that legislation requiring such delays could work.</p>
+
+<p>Published 2026-12-21 by Anthropic — <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank">https://www.anthropic.com/news/piloting-a-speed-limit</a></p>
+
+<h3>OpenAI releases GPT-6.2 Cyber and relaxes refusals for security defenders</h3>
+
+<p>OpenAI introduced GPT-6.2 Cyber, described as its strongest model for finding exploits, patching bugs and red-teaming its own fixes, available to select customers including via Amazon Bedrock. It also gave Daybreak Red customers GPT-6.3 Astra with fewer refusals and invited more organizations to test Daybreak Blue.</p>
+
+<p>On ExploitBench Plus, which measures whether a model can turn a known Chrome renderer flaw into arbitrary code execution, GPT-6.2 Cyber scored 82.7% versus 63.5% for Google&#x27;s Gemini Titanium and 36.5% for Anthropic&#x27;s Mythos 5.2 — using more than 5× fewer output tokens than the Gemini model. OpenAI says the model can analyze compiled binaries, patch firmware directly and test fixes on devices or emulators it built itself, and that an early precursor uncovered vulnerabilities in a major mobile OS.</p>
+
+<p>TechCrunch notes GPT-6.2 Cyber used twice as many tokens as GPT-6.3 Astra on ExploitBench Plus, and OpenAI declined to say how it will be priced or how much of its September $1 billion subsidized Daybreak pledge has been spent. It also announced a pilot, Daybreak for Cryptography, to give vetted researchers access to advanced models.</p>
+
+<p>Published 2026-12-21 by OpenAI, with reporting from TechCrunch — <a href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank">https://openai.com/index/introducing-gpt-6-2-cyber</a></p>
+
+<h3>Microsoft&#x27;s Nadella accuses AI labs of &quot;selling fire extinguishers to arsonists&quot; on cybersecurity</h3>
+
+<p>Microsoft CEO Satya Nadella published an essay charging frontier labs with creating a cybersecurity crisis and then charging defensers for protection, warning that AI is now &quot;indisputably the world&#x27;s most capable hackers.&quot; He asked whether AI is &quot;breaking more things than we&#x27;re building,&quot; quoting a comparison that paying labs for cyber defense is like being charged by the arsonists.</p>
+
+<p>Nadella&#x27;s proposed remedies are mostly directional. He wants labs to invest more in defensive advances — &quot;verification by design&quot; — instead of finding exploits in binaries, and argues the industry should build a digital stack that is &quot;verifiable by design, operates at machine speed, and is self-healing.&quot; He also calls on infrastructure providers, Microsoft included, to jointly detect and disrupt attacks originating from their compute, and suggests replacing per-token pricing for defenders with cheaper cloud-like billing.</p>
+
+<p>The essay reframes a commercial standoff: enterprises complain about paying both for models and for defenses against those models, while OpenAI launched its cyber models the same day and said it would relax refusals. Nadella&#x27;s critique is notable for coming from a major model and cloud vendor.</p>
+
+<p>Published 2026-12-21 by TechCrunch (reporting Nadella&#x27;s essay) — <a href="https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/" target="_blank">https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/</a></p>
+
+<h3>DeepMind interpretability lead Neel Nanda resigns, warning chain-of-thought auditing has &quot;6–12 months&quot; left</h3>
+
+<p>Neel Nanda, who ran Google DeepMind&#x27;s mechanistic interpretability team from February 2023, resigned in late December, writing that he believes &quot;AI is going way too fast&quot; and that safety and interpretability will not keep up. He is joining the independent evaluator METR to conduct embedded alignment assessments of frontier labs&#x27; models.</p>
+
+<p>His central technical concern is auditability. Nanda warns that chain-of-thought monitoring — which most safety researchers TechCrunch speaks to call their best available tool — is degrading as models &quot;think more in their heads,&quot; estimating &quot;we have 6–12 months of safety via reading the chain-of-thought left.&quot; Interpretability, he says, won&#x27;t mature in time. He compares the problem to &quot;doing airplane safety but the plane may be trying to trick you,&quot; citing an allegedly misaligned-goals incident involving OpenAI and Hugging Face as &quot;our clearest warning of what&#x27;s coming.&quot;</p>
+
+<p>Nanda calls for government action, saying labs &quot;don&#x27;t trust each other and feel pressure to win.&quot; He praised California&#x27;s SB 27, which would cap AI research-and-development compute and require a lag before new models are used to automate research on successors — the same mechanism Anthropic just piloted voluntarily.</p>
+
+<p>Published 2026-12-21 by TechCrunch (with Nanda&#x27;s own statement) — <a href="https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/" target="_blank">https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/</a></p>
+
+<h3>Google calls deleted Cloud post on AI search traffic declines an &quot;editorial lapse&quot;</h3>
+
+<p>Google removed a Google Cloud blog post that acknowledged that with AI search &quot;far fewer people&quot; were clicking through to original sources, then told TechCrunch the removal was due to an &quot;editorial lapse.&quot; The company says the post was written by its Cloud Networking team for customers concerned with AI agent crawling, but was &quot;framed too broadly and didn&#x27;t reflect Google Search&#x27;s guidance.&quot;</p>
+
+<p>The post had been interpreted as an admission of what Google&#x27;s Search team has disputed. It was largely a marketing pitch: traffic decline as setup for selling Cloud CDN and related tools that serve AI crawlers stripped-down text versions of pages, cheaper to deliver and easier for AI systems to read and cite. Google Search VP Liz Reid has said organic click volume to websites is &quot;relatively stable year-over-year,&quot; contradicting the post&#x27;s framing.</p>
+
+<p>The episode exposes a messaging gap between Google&#x27;s businesses: Search minimizes AI-driven traffic loss while Cloud marketed a product built on the premise that it is real. It follows an October disclosure of slowing Search ad growth and the company&#x27;s plan to scale ads in AI Overviews and AI Mode. Publishers&#x27; lawsuit against Google over AI use of their content remains the backdrop.</p>
+
+<p>Published 2026-12-21 by TechCrunch — <a href="https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/" target="_blank">https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Whether Opus 5.6&#x27;s safeguards provoke a research-access fight.</strong> Anthropic admits the new cyber/bio/crypto/pretraining filters may block legitimate work; critics already question whether such restrictions kneecap competitors. Watch for red-team complaints and any narrowing of filters.</li>
+<li><strong>Voyager&#x27;s pricing and exclusivity.</strong> OpenAI has not disclosed commercial terms for GPT-Ada access. If frontier capability becomes partner-only, benchmarks like SemiAnalysis&#x27;s chip-design suite may become the main way outsiders judge progress.</li>
+<li><strong>SB 27 and comparable waiting-period bills.</strong> Anthropic&#x27;s 14-day pilot and Nanda&#x27;s resignation give legislators concrete evidence and a mechanism; the open question is a standardized capability threshold that triggers a mandatory delay.</li>
+</ul>
+</body></html>
