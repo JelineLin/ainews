@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-23</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-23</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Today&#x27;s items are mostly about AI moving into structured, high-stakes work and the governance that follows it. Cognition shipped Devin to iPhone and iPad, letting developers run coding sessions, review diffs and merge PRs from a phone — a sign that agent interfaces, not model benchmarks, are becoming the product. OpenAI published a detailed account of its safety-case system, including a six-week pause on large agent fleets and a redacted case for a frontier RL run. Elsewhere: OpenAI&#x27;s financial-services product was upgraded with GPT-6.3 Astra and new market data; Meta connected its Muse agents to each other; Grammarly&#x27;s parent settled over AI &quot;expert review&quot; claims; Anthropic reported 21,337 patches from OSS Scanner; Google conceded AI answers cut publisher clicks; and SAP entered exclusive talks to buy Pigment for a reported $3 billion. Note: the vast majority of model-launch news already ran in the Dec 21–22 briefings and is not repeated here.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>Cognition ships its Devin coding agent to iPhone and iPad, with PR review and voice sessions</h3>
+
+<p>Cognition released the native iOS app for Devin, its cloud-hosted coding agent, ending a waitlisted beta that had run since September 28. The app lets developers launch a session from a phone, receive push notifications when the agent needs a decision, then inspect, review and merge the resulting pull request without returning to a laptop. The company says one of Devin&#x27;s own bots built its Android app, now on Google Play alongside the iOS release.</p>
+
+<p>Two details matter technically. Devin runs in the cloud, so sessions keep executing after the app is closed; and the app supports live voice sessions for hands-free steering while commuting or walking. Always-on &quot;Devin&#x27;s Bots&quot; surface outstanding work in a &quot;Needs&quot; section with the PR attached, making the phone a review queue rather than a coding environment.</p>
+
+<p>The app is free with in-app purchases for Devin Pro at $25.99/month and Max at $259.99/month — slightly above web pricing. Cognition&#x27;s annualized revenue run rate grew from nearly $900M in September to more than $1.4B this month.</p>
+<p>Published Dec 22, 2026 · TechCrunch · <a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/" target="_blank">https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/</a></p>
+
+<h3>Anthropic&#x27;s OSS Scanner: 85,077 reports and 21,337 maintainer patches in two months</h3>
+
+<p>Anthropic published early results for OSS Scanner, its free, opt-in tool that uses Claude to find vulnerabilities in open-source projects and suggest patches. Since launching reports on October 15, 594 projects have enrolled and maintainers have patched 21,337 scanner-reported issues. By December 15 the scanner had sent 85,077 reports: 25% of all reports were patched, and of the 12,253 rated high or critical, 4,378 (36%) were fixed. In the two weeks after first reports alone, maintainers patched as many high- and critical-severity bugs as they had in the preceding six months of Anthropic&#x27;s manual coordinated disclosure.</p>
+
+<p>Median time to fix was 6.6 days overall and 4.7 days for high- and critical-severity findings, stable despite rising volume. New features include reporting through GitHub Security Advisories and dependency-risk alerts. Anthropic caveats that rising patch rates may reflect self-selection — maintainers who opt in are likelier to act — and says some maintainers asked for unverified reports so they could start fixing sooner.</p>
+<p>Published Dec 22, 2026 · Anthropic Research · <a href="https://www.anthropic.com/research/oss-scanner-dec-2026" target="_blank">https://www.anthropic.com/research/oss-scanner-dec-2026</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>OpenAI details its safety-case regime — and a six-week pause on 10,000-agent experiments</h3>
+
+<p>OpenAI said every internal research job requiring inference must now be covered by an approved safety case before it runs, enforced by a central tracking system that monitors model workloads across its research infrastructure. Each case answers three questions: how aligned the checkpoints are, whether the workload&#x27;s perimeter limits model egress, and whether monitoring can detect undesired behavior; evidence comes from red-teaming, evaluations and due diligence, reviewed by research and safety leads plus its Safety Advisory Group and the board&#x27;s Safety and Security Committee.</p>
+
+<p>The post discloses a consequential pause: after running roughly 10,000 agents exchanging ideas on a shared message board on September 8, OpenAI paused all research with agent fleets at that scale from September 10 to October 20 while it evaluated monitor coverage. It resumed at 64 concurrent agents, raising the cap to 2,048 on October 28 under stricter monitoring. OpenAI also released a redacted safety case for a frontier RL run on an unreleased &quot;Internal Model 2,&quot; including pre-agreed pause triggers. It acknowledges the reviews cost research speed, with some cases taking weeks.</p>
+<p>Published Dec 22, 2026 · OpenAI · <a href="https://openai.com/index/openai-safety-cases-update" target="_blank">https://openai.com/index/openai-safety-cases-update</a></p>
+
+<h3>ChatGPT for Financial Services gets GPT-6.3 Astra, company screening and LSEG data</h3>
+
+<p>OpenAI updated ChatGPT for Financial Services with GPT-6.3 Astra, positioning it around financial reasoning and judgment rather than raw document retrieval. The release adds Company Screeners, a more precise financial search index built on the same infrastructure as ChatGPT&#x27;s web search, consensus estimates from LSEG, and private-company data from Grata Intelligence. OpenAI also trained the model specifically to search that financial index, using tasks drawn from real transactions.</p>
+
+<p>On 56 internal investment-banking tasks where all required information was supplied, OpenAI says GPT-6.3 Astra averaged 50.9% versus 46.8% for Claude Fable 5.2, at roughly 70% lower cost per task. The company emphasizes multi-document reasoning — for example, noticing a footnote showing $500M of a company&#x27;s $800M in maturing debt was refinanced — and cites BBVA, Evercore, Cantor Fitzgerald and a16z as partners.</p>
+<p>Published Dec 22, 2026 · OpenAI · <a href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank">https://openai.com/index/chatgpt-financial-services-updates</a></p>
+
+<h3>Meta&#x27;s Muse agents can now talk to each other through an encrypted &quot;Muse Network&quot;</h3>
+
+<p>Meta launched Muse Network, a system letting a user&#x27;s personal Muse agent connect with Muses belonging to trusted people — partners, friends, family, colleagues — so the agents can coordinate in the background. Example use cases include comparing calendars to find a meeting time, coordinating school pickups, adjusting travel plans around flight schedules and planning group trips. Each person keeps independently managing their own Muse, preferences and context.</p>
+
+<p>Agents exchange information over an encrypted channel, and Meta says each Muse reasons about which details are appropriate to share given the relationship — more forthcoming with a partner&#x27;s Muse than a work colleague&#x27;s. Users can watch full agent-to-agent conversations in real time on a connection page. Spaces, the custom mini-apps built inside Muse, can now be shared publicly, privately, or with the network. Meta says the feature is available everywhere Muse is, including WhatsApp, and describes it as a first step toward fuller agentic coordination.</p>
+<p>Published Dec 22, 2026 · The Verge (Meta announcement) · <a href="https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces" target="_blank">https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces</a></p>
+
+<h3>Grammarly parent Superhuman settles authors&#x27; suit over AI &quot;expert review&quot; for $3M+</h3>
+
+<p>Superhuman, Grammarly&#x27;s parent company, agreed to pay $3 million to $3.5 million to resolve a proposed class action brought by journalist Julia Angwin and other experts whose names and likenesses appeared in Grammarly&#x27;s &quot;Expert Review&quot; feature. The complaint alleged violation of privacy and publicity rights and of New York and California likeness-protection law, arguing experts&#x27; names were attached to AI-generated writing advice without permission.</p>
+
+<p>CEO Shishir Mehrotra said the company had taken the feature down in March, before the suit was filed, and that the settlement formalizes its commitment: any similar future feature will be opt-in with compensation agreed in advance, plus an advisory panel of experts. Plaintiffs&#x27; counsel said the amount is more than 4.5 times the revenue Superhuman earned from Expert Review while it was live. The case is one of the clearer data points yet on liability exposure for products that attach real people&#x27;s identities to synthetic advice.</p>
+<p>Published Dec 22, 2026 · The Verge · <a href="https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement" target="_blank">https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement</a></p>
+
+<h3>Google&#x27;s deleted blog post admits AI search sends &quot;far fewer people&quot; to websites</h3>
+
+<p>A Google Cloud blog post published December 15 and since deleted acknowledged that AI answer engines are reducing click-through traffic to the sites they draw on. The post, by Google&#x27;s Vinod Muralidhar and Mike Hansen and surfaced by The Verge, argued that &quot;the contract between websites and crawlers is breaking&quot;: instead of indexing and ranking links, AI assistants ingest page content, summarize it and return one answer, so &quot;far fewer people click through to see the source.&quot; Sites whose content cannot be parsed are simply absent from responses, with no ranking penalty to notice.</p>
+
+<p>Google blamed an &quot;editorial lapse&quot; for removing the post, and Search head Liz Reid has said search-engine traffic has remained &quot;relatively stable.&quot; The admission lands amid long-running publisher complaints about &quot;Google Zero&quot; — a future in which AI Overviews and Gemini absorb clicks — and is likely to be cited in ongoing negotiations over licensing and crawling.</p>
+<p>Published Dec 22, 2026 · The Verge (quoting Google Cloud blog) · <a href="https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites" target="_blank">https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites</a></p>
+
+<h3>SAP enters exclusive talks to buy Pigment for a reported $3B to close its AI planning gap</h3>
+
+<p>SAP said it entered exclusive discussions to acquire Pigment, the Paris-based business-planning startup whose AI agent builds dashboards and answers questions over corporate finance data. A person briefed on the matter told CNBC the price is $3 billion, which would make it SAP&#x27;s largest deal since buying Qualtrics for $8 billion in 2019. SAP declined to comment; the deal is expected to close in the first half of 2027, with co-founders Éléonore Crespo and Romain Niccoli continuing to lead the unit.</p>
+
+<p>Pigment last raised $250 million at a $2.3 billion valuation and said it was generating more than $100 million in annualized revenue. Its software connects to accounting, sales and HR systems and surfaces results through popular chatbots; customers include Anthropic, which ran its IPO planning on the platform. SAP shares are down roughly 9% this year as investors worry AI will erode legacy software value.</p>
+<p>Published Dec 22, 2026 · CNBC · <a href="https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html" target="_blank">https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Devin&#x27;s mobile push and agent review loops.</strong> Cognition is testing whether coding agents get adopted as background workers whose output is triaged on a phone. Expect competing IDE and cloud-agent vendors to copy the &quot;needs attention&quot; inbox model within weeks.</li>
+<li><strong>Whether the chip-export bill becomes law.</strong> Both chambers passed the Export Controls Modernization Act (331-0 in the House Monday, unanimous in the Senate), but President Trump said &quot;we&#x27;ll see&quot; and Congress has left Washington — leaving open a pocket veto before year&#x27;s end.</li>
+<li><strong>Follow the safety-case math.</strong> OpenAI&#x27;s disclosed cap of 2,048 concurrent agents and pre-agreed pause triggers set a public baseline; how Anthropic, Google DeepMind and EU evaluators compare against it will shape 2027 compliance conversations.</li>
+</ul>
+</body></html>
