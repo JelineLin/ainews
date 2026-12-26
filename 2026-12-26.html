@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI Briefing · 2026-12-26</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:780px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#1a1a1a;background:#fafafa}
+h1{font-size:23px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:17px;margin-top:20px}h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+hr{border:none;border-top:1px solid #eee;margin:18px 0}
+strong{color:#111}
+.back{display:inline-block;margin-bottom:16px;color:#888;font-size:14px}
+@media(prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}h2{border-color:#30363d}a{color:#58a6ff}strong{color:#fff}hr{border-color:#30363d}}
+</style></head><body>
+<a class="back" href="./index.html">← 返回目录</a>
+<h1>Daily AI Briefing · 2026-12-26</h1>
+
+<h2>Executive Summary</h2>
+
+<p>Christmas Day was quiet on the release front but loud on measurement and enforcement. OpenAI published a December 23 interim update to its internal &quot;research acceleration&quot; report, disclosing that its own capability index rose about 22 points in 2026 versus 9 in 2025, while median agentic spend per researcher fell 44% — the best public window yet into how labs now work. Google DeepMind&#x27;s new MultiVerse benchmark, Alibaba&#x27;s Omni-CoWork and CMU&#x27;s open-source FlashCUA stack all landed, each chipping away at claims of agentic reliability. In Amsterdam, a court ordered Meta to stop selling its AI glasses in the Netherlands, the first injunction of its kind, with daily fines attached. Meanwhile a small outlet&#x27;s crawler audit showed platforms blocking rivals&#x27; AI bots from their own pages. Agent evaluation, internal-agent economics, and AI-crawler politics are today&#x27;s throughline.</p>
+
+<h2>AI Coding / Code Models</h2>
+
+<h3>OpenAI discloses that its internal capability index gained 22 points in 2026 as agent use exploded</h3>
+
+<p>OpenAI published a December 23 interim update to its November &quot;Research acceleration: The jagged frontier&quot; report, adding seven previously unpublished internal models to OpenAI ECI, its internal variant of the Epoch Capabilities Index. On that scale the highest score achieved by an OpenAI model rose about 9 points in 2025 and a further 22 in 2026 — OpenAI&#x27;s own evidence that progress is accelerating.</p>
+
+<p>The usage data is equally stark and cuts both ways: median daily API-equivalent agentic spend per researcher fell 44% between 28-day periods ending October 18 and November 24, while median blended token use rose 3%, which OpenAI attributes to cheaper, more token-efficient models and default subagent settings. Earlier data showed 5.7 agent-workdays per researcher per day, an elevenfold rise since September, with pretraining and posttraining teams averaging roughly eight. Delegation is uneven: tasks like monitoring training runs succeed unattended 79% of the time versus 25% for writing inference-stack code. In a survey of 101 staff, the median researcher would trade three months of their last month&#x27;s output to keep frontier coding agents; 27 of 28 said a new internal model beat a mid-career human engineer armed with o1-preview. OpenAI stresses interactive use is only part of its measurement.</p>
+
+<p>*Published December 23, 2026 · OpenAI · <a href="https://openai.com/index/research-acceleration-jagged-frontier/*" target="_blank">https://openai.com/index/research-acceleration-jagged-frontier/*</a></p>
+
+<h3>CMU&#x27;s FlashCUA turns off-the-shelf open models into real-time computer-use agents at ~100 ms per step</h3>
+
+<p>Carnegie Mellon researchers Pranjal Aggarwal and Sean Welleck released FlashCUA, an Apache-2.0 stack that makes open vision-language models drive a computer at roughly 100 ms end-to-end per turn — about twice the reaction speed of OpenAI&#x27;s Skydive — without any training. On a single B300 GPU, Qwen4-35B-A3B decodes at 1,019 tokens/s with an ~100 ms turn; DeepSeek-V4.1-Flash reaches 1,340 tokens/s and matches Skydive&#x27;s default 87.6% on OSWorld-50 at a 7.83-second median, while Qwen4 scores 75.8%.</p>
+
+<p>The gains come from seven stacked engineering choices: NVFP4 weights, fused megakernels, speculative decoding, a compact action format replacing verbose JSON, screenshot deltas, QUIC pipelining that overlaps capture with inference, and ahead-of-time context compaction. The authors are candid that it is not production-ready: models trained on slower loops misread OS delays as failures and retry, and prompts cannot cover every edge case. The release lands days after OpenAI&#x27;s Skydive, putting an open-source floor under a frontier that vendors had treated as first-party. A companion GitHub repo carries the code.</p>
+
+<p>*Published December 22, 2026 · Carnegie Mellon University · <a href="https://cmu-l3.github.io/blog/2026/flashcua/*" target="_blank">https://cmu-l3.github.io/blog/2026/flashcua/*</a></p>
+
+<h2>Other AI Developments</h2>
+
+<h3>Dutch court orders Meta to stop selling its AI glasses and block AI-training use of recordings</h3>
+
+<p>The Amsterdam district court (voorzieningenrechter) issued an injunction barring Meta from offering its Ray-Ban-style AI glasses in the Netherlands, and from processing or reusing recordings of people living there to train AI models. Starting January 18, 2027, non-compliance carries a €100,000-per-day penalty, capped at €10 million. The claims were brought by the Offlimits and Firewall foundations and consumer group Consumentenbond; claims against eyewear maker Luxottica were dismissed as insufficiently substantiated.</p>
+
+<p>The court found the glasses&#x27; discreet design and weak LED indicator lower the threshold for covert filming, citing media reports of secretly recorded footage of hundreds of women shared in a Telegram group of more than 30,000 members. It also held that Meta breached the GDPR: no explanation of its processing or measures to minimise data, and no credible legal basis given that bystanders cannot be said to consent. Meta, which says it disagrees and will appeal per the WSJ, argues its safeguards exceed those of smartphones. The court rejected requests to restrict glasses already sold and to block alleged data transfers to Kenya. This is a provisional ruling, with merits proceedings possible — yet it is a market-level sales ban aimed at AI hardware, issued on privacy grounds.</p>
+
+<p>*Published December 24, 2026 · Rechtspraak (Rechtbank Amsterdam) · <a href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden*" target="_blank">https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden*</a></p>
+
+<h3>DeepMind&#x27;s MultiVerse benchmark: the best agent still fails nearly a third of everyday tasks</h3>
+
+<p>Google DeepMind introduced MultiVerse, a benchmark placing 12 AI models inside replicas of Gmail, Slack and 33 other services to test whether agents reliably finish multi-service work. GPT-6 Astra leads at roughly 70% success; even the top model loses nearly 30% of attempts to one recurring failure mode — declining to ask the user for missing information and instead guessing, for instance reusing a recurring calendar time when a dinner has no stated hour.</p>
+
+<p>The benchmark is the latest in a string of &quot;real work&quot; evaluations that push back on vendor autonomy claims, and its specific diagnosis is more useful than the headline number: agents are not mainly blocked by tool use, but by underspecified goals and the absence of a habit of clarifying. MultiVerse&#x27;s use of replicas of consumer and enterprise apps also moves evaluation away from toy websites, where agent scores have been climbing fastest. Expect labs to treat clarification and permission-asking as a first-class training target.</p>
+
+<p>*Published December 25, 2026 · The Decoder (reporting on Google DeepMind) · <a href="https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/*" target="_blank">https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/*</a></p>
+
+<h3>Alibaba&#x27;s Omni-CoWork: agents still cannot turn a recorded meeting into finished file edits</h3>
+
+<p>Researchers at Alibaba and partner universities built Omni-CoWork to test whether an agent that watches a meeting video can infer the decisions and edit the files participants discussed — precisely what a human assistant does after a call. In the reported results, even the best models almost never completed the full task correctly, while humans finished most. A representative scenario: one participant asks for two charts to be turned blue, another only the right-hand one, and the agent must resolve the scope before touching the deck.</p>
+
+<p>The finding matters because video-context agents are a popular product bet — meeting assistants that &quot;just do the work&quot; — and Omni-CoWork suggests the bottleneck is not transcription or summarisation but disambiguating conflicting, implicit instructions and writing safely to live documents. It joins MultiVerse and other December benchmarks in reinforcing a consistent message: model quality is no longer the binding constraint on office automation; specification and permission handling are.</p>
+
+<p>*Published December 25, 2026 · The Decoder (reporting on Alibaba research) · <a href="https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/*" target="_blank">https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/*</a></p>
+
+<h3>Meta&#x27;s crawler hit a news site 7,660 times in six days — while Facebook blocks rivals&#x27; AI bots</h3>
+
+<p>NewsCompass compared its own server logs with the robots.txt files of platforms that train on the web, and found that a program named meta-externalagent requested 7,660 pages from its site between December 20 and 25 — 3,885 distinct addresses, 3,264 requests on its busiest day — after the site had deliberately allowed it. Facebook&#x27;s own robots.txt opens by barring automated collection without written permission and names 32 AI crawlers for a full ban, a list that grew from 10 in December 2024.</p>
+
+<p>The same self-serving asymmetry recurs: Amazon.com bars 99 named bots, including ChatGPT-User, Claude-User and Perplexity-User; ChatGPT&#x27;s file blocks Common Crawl, Perplexity, ByteDance and Google&#x27;s AI training while openai.com has no bans; claude.ai blocks three OpenAI bots while anthropic.com blocks nobody. Google is the partial exception. All four Meta properties also answer &quot;no&quot; to the new __usage_ai-training signal Google plans to support in early 2027. robots.txt is a sign, not a lock, as the standard itself says — which is precisely why the discrepancy is drawing attention.</p>
+
+<p>*Published December 25, 2026 · NewsCompass · <a href="https://newscompass.live/metas-ai-bot-came-to-us-7660-times-in-six-days-facebook-tells-such-bots-to-keep-out/*" target="_blank">https://newscompass.live/metas-ai-bot-came-to-us-7660-times-in-six-days-facebook-tells-such-bots-to-keep-out/*</a></p>
+
+<h3>Anthropic and a quantum topologist formalize 77M lines of Lean to anchor AI-written mathematics</h3>
+
+<p>In a guest post, quantum topologist David Jordan describes a collaboration with Anthropic engineers to formalize the state of his field in Lean, using Claude Opus 5.5, Opus 5.6 and Fable 5.2 to write and coordinate code. The resulting library contains 421 &quot;pinnacles&quot; — 385 landmark theorems and 36 high-profile conjectures — atop 1,819 proven supporting theorems and 58 related conjectures, resting on 24,957 definitions and about 77 million lines of Lean. The cobordism hypothesis alone required 15,661 lines, in 83 modules, just to state.</p>
+
+<p>Jordan&#x27;s argument is that AI&#x27;s real math problem is definitions, not proofs: Fermat&#x27;s Last Theorem and the Riemann Hypothesis can be stated in lines because Mathlib already had the vocabulary, while most contemporary definitions do not exist. A &quot;golden library&quot; is an auditable, reusable substrate so machine-generated proofs mean what they appear to mean — an answer to concerns about rigour, originality and refereeing, and a test of whether Claude can be a reliable collaborator rather than a fluent author.</p>
+
+<p>*Published December 23, 2026 · Anthropic · <a href="https://www.anthropic.com/research/tools-for-a-golden-library*" target="_blank">https://www.anthropic.com/research/tools-for-a-golden-library*</a></p>
+
+<h2>What to Watch</h2>
+
+<ul>
+<li><strong>Meta&#x27;s appeal and the EU&#x27;s posture on AI hardware.</strong> The Dutch ruling is provisional and Meta says it will appeal; if upheld elsewhere, sales-of-glasses bans with daily fines become a template, and the &quot;discreet LED&quot; problem is a product requirement while its scope (does it extend to recordings already uploaded?) remains unresolved.</li>
+<li><strong>Whether clarification becomes a benchmark fixture.</strong> MultiVerse&#x27;s 30% &quot;didn&#x27;t ask&quot; failure and Omni-CoWork&#x27;s near-total failure both trace to underspecified goals; watch for training and eval suites that reward asking before acting.</li>
+<li><strong>The agentic spend curve.</strong> OpenAI&#x27;s 44% drop in median API-equivalent spend with rising token volume, after cheaper GPT-6.2 Astra and subagent defaults, is the kind of data that will shape pricing and safety-case arguments for automated AI R&amp;D.</li>
+</ul>
+</body></html>
